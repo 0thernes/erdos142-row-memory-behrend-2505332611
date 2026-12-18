@@ -6,10 +6,10 @@
     "RowMemoryBehrend.Palomar.behrend_row_memory_Icc_ThreeAPFree",
     "RowMemoryBehrend.Palomar.behrend_row_memory_natLog"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
-  ],
-  "enable_nanoda": true
+  ]
 }

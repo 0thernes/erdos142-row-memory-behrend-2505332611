@@ -1,18 +1,75 @@
-schema_version: "0.4"
-title: "End-to-End Row-Memory Behrend Lower Bound C_2 = 2.505332611 (C_e = 2.085826218) on Verbatim Mathlib rothNumberNat"
-summary: "Fully end-to-end machine-checked Lean 4.35.0 + Mathlib proof establishing rothNumberNat(N) >= N * 2^(-2.505332611 * sqrt(log_2 N)) and N * exp(-2.085826218 * sqrt(log N)) for all sufficiently large N via a one-row-memory asymmetric signed Behrend tower and pure-kernel n=24,576 certificate (zero sorry, zero native_decide, standard axioms only)."
-authors:
-  - name: "Alexander Stephen Donahue"
-    orcid: "0009-0006-8168-9648"
-    affiliation: "Independent Researcher, Spokane, WA, USA"
-    email: "0_0@0thernes.art"
-license: "Apache-2.0"
-repository_url: "https://github.com/0thernes/erdos142-row-memory-behrend-2505332611"
-tags:
-  - "additive-combinatorics"
-  - "roth-theorem"
-  - "behrend-construction"
-  - "three-term-arithmetic-progressions"
-  - "erdos-142"
-  - "optimization-4c"
-ai_disclosure: "Prepared with AI assistance under human direction, mathematical auditing, and full Lean 4.35.0 kernel + exact Python verification."
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+project:
+  name: 'End-to-End Row-Memory Behrend 4c Record (C_2 = 2.505332611, C_e = 2.085826218) on Verbatim Mathlib rothNumberNat'
+  description: 'Fully end-to-end machine-checked Lean 4.35.0 + Mathlib formalization proving rothNumberNat(N) >= N * 2^(-2.505332611 * sqrt(log_2 N)) and N * exp(-2.085826218 * sqrt(log N)) for all sufficiently large N via a one-row-memory asymmetric signed Behrend tower and pure-kernel n=24,576 certificate (zero sorry, zero native_decide, standard axioms only), surpassing the prior Palomar 4c entry (2.665303) by -0.1600.'
+  authors:
+  - Alexander Stephen Donahue
+  responsible_maintainers:
+  - Alexander Stephen Donahue
+  license: Apache-2.0
+  orcid: 0009-0006-8168-9648
+  github: 0thernes
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  - cs.LO
+  msc2020:
+  - 11B25
+  - 05D10
+  - 68V15
+sources:
+- title: 'End-to-End Row-Memory Behrend Lower Bound C_2 = 2.505332611 (C_e = 2.085826218) on Verbatim Mathlib rothNumberNat'
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/erdos142-row-memory-behrend-2505332611
+  type: original-proof
+  relationship: other
+  author_endorsement: participated
+  note: Original end-to-end Lean 4.35.0 + Mathlib formalization and preprint (not externally peer reviewed).
+- title: 'On sets of integers which contain no three terms in arithmetical progression'
+  authors:
+  - Felix A. Behrend
+  id: https://doi.org/10.1073/pnas.32.12.331
+  type: article
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: '3 unconditional end-to-end Lean 4.35.0 + Mathlib theorems on verbatim Mathlib rothNumberNat and ThreeAPFree certifying C_2 = 2.505332611 and C_e = 2.085826218 with zero sorry, zero admit, zero native_decide, and standard axioms only.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: RowMemoryBehrend.Palomar.behrend_row_memory_rothNumberNat
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: RowMemoryBehrend.Palomar.behrend_row_memory_Icc_ThreeAPFree
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: RowMemoryBehrend.Palomar.behrend_row_memory_natLog
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed construction design, exact integer verification, and mathematical audit.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    framework: Antigravity
+    tool_setup: Lean 4.35.0 + Mathlib v4.35.0, pure-kernel decide certificates, exact rational Python oracle.
+  notes: AI-assisted research and formalization under human direction; zero sorry, zero native_decide, standard axioms only.
+review:
+  status: self-assessed
+  notes: Not externally peer reviewed. Independently verified with Lean 4.35.0 + Mathlib and exact zero-float Python oracle verify_row_memory_exact.py.
