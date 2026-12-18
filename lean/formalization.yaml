@@ -1,0 +1,18 @@
+schema_version: "0.4"
+title: "End-to-End Row-Memory Behrend Lower Bound C_2 = 2.505332611 (C_e = 2.085826218) on Verbatim Mathlib rothNumberNat"
+summary: "Fully end-to-end machine-checked Lean 4.35.0 + Mathlib proof establishing rothNumberNat(N) >= N * 2^(-2.505332611 * sqrt(log_2 N)) and N * exp(-2.085826218 * sqrt(log N)) for all sufficiently large N via a one-row-memory asymmetric signed Behrend tower and pure-kernel n=24,576 certificate (zero sorry, zero native_decide, standard axioms only)."
+authors:
+  - name: "Alexander Stephen Donahue"
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+license: "Apache-2.0"
+repository_url: "https://github.com/0thernes/erdos142-row-memory-behrend-2505332611"
+tags:
+  - "additive-combinatorics"
+  - "roth-theorem"
+  - "behrend-construction"
+  - "three-term-arithmetic-progressions"
+  - "erdos-142"
+  - "optimization-4c"
+ai_disclosure: "Prepared with AI assistance under human direction, mathematical auditing, and full Lean 4.35.0 kernel + exact Python verification."

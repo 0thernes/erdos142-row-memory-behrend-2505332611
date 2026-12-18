@@ -1,0 +1,35 @@
+name: Verify RowMemoryBehrend 2.505332611 (Lean 4.35.0 + Mathlib + Exact Oracle)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run exact rational oracle
+        run: python3 verify_row_memory_exact.py
+
+      - name: Install elan & Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Fetch Mathlib v4.35.0 olean cache & build RowMemoryBehrend + PalomarSolution
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build RowMemoryBehrend PalomarSolution
+          lake env lean RowMemoryBehrend/VerifyAxioms.lean | tee axioms.log
+          ! grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" axioms.log
+          ! grep -rnE "\bsorry\b|\badmit\b|\bnative_decide\b" RowMemoryBehrend.lean RowMemoryBehrend PalomarSolution.lean
