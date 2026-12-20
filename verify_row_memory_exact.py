@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Exact zero-float Fraction certificate & Lean witness exporter for RowMemoryBehrend (n = 24,576)."""
+"""Rational certificate replay for RowMemoryBehrend. Floats are display values."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
-import sys
 import time
 from fractions import Fraction as Q
 from math import isqrt, lcm, log, sqrt
@@ -45,7 +45,8 @@ def verify_exact_row_memory(
     unit = step * 10**15
     first = n // 2 + j1
     last = 4 * n // 3
-    assert 4 * n % 3 == 0, "n must be divisible by 3"
+    if n <= 0 or n % 3:
+        raise ValueError("n must be positive and divisible by 3")
     knots = [i * T / pieces for i in range(pieces + 1)]
     r = Q(j0, n)
 
@@ -601,7 +602,14 @@ def run_negative_controls(witness_path: Path) -> list[dict[str, object]]:
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent
     witness_e11 = root / "witness_24576_e11.json"
-    if "--controls" in sys.argv:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--controls", action="store_true",
+                      help="replay the deposited witness and regenerate oracle_receipt.json")
+    mode.add_argument("--check", action="store_true",
+                      help="compare the full replay with the deposited receipt without writing files")
+    args = parser.parse_args()
+    if args.controls or args.check:
         t0 = time.time()
         audit = audit_embedded_witness(witness_e11)
         controls = run_negative_controls(witness_e11)
@@ -614,7 +622,14 @@ if __name__ == "__main__":
             "controls_passed": f"{sum(1 for c in controls if c['rejected'])}/{len(controls)}",
         }
         out = root / "oracle_receipt.json"
-        out.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8", newline="\n")
+        if args.check:
+            expected = json.loads(out.read_text(encoding="utf-8"))
+            expected.pop("elapsed_sec", None)
+            actual = {k: v for k, v in receipt.items() if k != "elapsed_sec"}
+            if actual != expected:
+                raise SystemExit("Replay differs from oracle_receipt.json (elapsed time ignored)")
+        else:
+            out.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(json.dumps(receipt, indent=2))
     else:
         verify_exact_row_memory(save_witness=root / "witness_24576.json")

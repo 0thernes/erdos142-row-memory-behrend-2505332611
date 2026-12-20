@@ -1,25 +1,40 @@
 # Replication Guide — `RowMemoryBehrend`
 
+Run the commands from the repository root in a clean checkout. The checksums use LF for text files. Keep the committed witness and receipt intact for comparison.
+
 ## 1. Prerequisites
 - Lean 4 toolchain: `leanprover/lean4:v4.35.0` (pinned in `lean-toolchain`)
 - Mathlib `v4.35.0` (pinned in `lake-manifest.json`)
 - Python 3.10+ (standard library only; zero external dependencies)
 - Optional: Tectonic or TeX Live (`pdflatex`) to recompile `paper/main.tex`
-- Optional (for multi-kernel verification): `leanchecker`, `leanchecker-paranoid`, `leanexport`, `con-leche`, `con-ron`, and `nanoda_bin` from the Lean `v4.35.0` toolchain
+- Optional (for multi-kernel verification): `leanchecker`, `leanchecker-paranoid`, `leanexport`, `con-leche`, `con-ron`, and `nanoda_bin` built separately for compatibility with Lean `v4.35.0`
 
 ## 2. Reproduce Lean 4 Formal Proof & Axiom Audit
-```bash
-lake exe cache get
-lake build RowMemoryBehrend RowMemoryBehrend.VerifyAxioms
-lake env lean -D autoImplicit=false -D relaxedAutoImplicit=false RowMemoryBehrend/VerifyAxioms.lean
-```
-Expected result:
-- Exit code `0` across all 37 Lean files (`14,905` lines).
-- Every one of the `23` audited declarations in `RowMemoryBehrend/VerifyAxioms.lean` prints strictly `[propext, Classical.choice, Quot.sound]`, matching `AXIOMS.txt`.
-- Zero occurrences of `sorry`, `admit`, custom `axiom`, `native_decide`, or `bv_decide`.
+From the repository root, verify the distribution first.
 
-## 3. Reproduce Multi-Kernel Verification
 ```bash
+sha256sum --strict --check CHECKSUMS.sha256
+python3 -B -m unittest test_evidence
+(
+  set -euo pipefail
+  cd lean
+  lake exe cache get
+  bash ../replay_lean.sh
+  lake env lean RowMemoryBehrend/VerifyAxioms.lean | tee axioms.log
+  python3 ../check_axioms.py axioms.log
+)
+```
+
+The script builds independent certificate modules sequentially before building the real-valued bridge, the root library, the solution and the audit. This trades launch overhead for fewer simultaneous certificate elaborations. It does not set a guaranteed memory limit or change Palomar's execution profile.
+
+The Lean file checks five theorem types and prints 23 dependency reports. The Python check requires each named report exactly once with the three expected axioms. It rejects missing, duplicate and unexpected reports. It is a transcript check and must follow a successful Lean invocation.
+
+## 3. Additional checker runs
+
+These optional commands require external binaries on PATH and a locally prepared nanoda configuration. They describe the recorded checks and are separate from the CI proof job. Run this block in a fresh Bash subshell.
+```bash
+set -euo pipefail
+cd lean
 # Check every RowMemoryBehrend submodule with leanchecker and leanchecker-paranoid
 for m in RowMemoryBehrend/*.lean; do
   mod="RowMemoryBehrend.$(basename "$m" .lean)"
@@ -61,13 +76,17 @@ con-leche --verified --jobs=2 export.ndjson
 nanoda_bin nanoda_config.json
 ```
 
-## 4. Reproduce Independent Zero-Float Rational Verification & Negative Controls
+## 4. Replay the deposited witness and three negative controls
 ```bash
-python3 verify_row_memory_exact.py
+python3 -B verify_row_memory_exact.py --check
 ```
-Expected result: produces `oracle_receipt.json` with `"status": "PASS"`, `"witness_sha256": "5c4e67bbf13bf09d2c5b2b6e0583b02a421d582326117925c494e79471f4ad90"`, `"ordinary_nodes_checked": 22641`, `"breakpoints_checked": 2`, `"mark_knots_checked": 21`, and `"controls_passed": "3/3"`.
+
+This compares the full result with [oracle_receipt.json](oracle_receipt.json), ignoring only elapsed time. It checks 22,641 ordinary nodes, two breakpoints and 21 mark knots. All three negative controls must fail for their recorded reasons. Inequalities use rational arithmetic. Decimal diagnostics use floating point.
+
+The explicit `--controls` mode rewrites the receipt. Running without options regenerates a separate witness, `witness_24576.json`. Neither command is needed for a read-only check.
 
 ## 5. Recompile White Paper
 ```bash
-tectonic paper/main.tex
+mkdir -p build
+tectonic --outdir build paper/main.tex
 ```

@@ -1,4 +1,4 @@
-name: Verify RowMemoryBehrend 2.505332611 (Lean 4.35.0 + Mathlib + Exact Oracle)
+name: Verify RowMemoryBehrend
 
 on:
   push:
@@ -6,30 +6,51 @@ on:
   pull_request:
   workflow_dispatch:
 
-jobs:
-  verify:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+permissions:
+  contents: read
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-
-      - name: Run exact rational oracle
-        run: python3 verify_row_memory_exact.py
-
-      - name: Install elan & Lean 4.35.0
+      - name: Check distribution, frozen witness and mutations
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
-          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          sha256sum --strict --check CHECKSUMS.sha256
+          python -B -m unittest test_evidence
+          python -B verify_row_memory_exact.py --check
+          git diff --exit-code
 
-      - name: Fetch Mathlib v4.35.0 olean cache & build RowMemoryBehrend + PalomarSolution
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      LEAN_NUM_THREADS: "1"
+    defaults:
+      run:
+        shell: bash
         working-directory: lean
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install pinned toolchain
         run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib cache
+        run: |
+          lake --version
           lake exe cache get
-          lake build RowMemoryBehrend PalomarSolution
-          lake env lean RowMemoryBehrend/VerifyAxioms.lean | tee axioms.log
-          ! grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" axioms.log
-          ! grep -rnE "^[[:space:]]*(sorry|admit|axiom |native_decide)" RowMemoryBehrend.lean RowMemoryBehrend PalomarSolution.lean
+      - name: Build proof and solution with bounded certificate parallelism
+        run: bash ../replay_lean.sh
+      - name: Check the five statement pins and all 23 declarations
+        run: |
+          lake env lean RowMemoryBehrend/VerifyAxioms.lean | tee "$RUNNER_TEMP/axioms.log"
+          python3 ../check_axioms.py "$RUNNER_TEMP/axioms.log"
+          if grep -rnE '^[[:space:]]*(sorry|admit|axiom |native_decide|bv_decide)' RowMemoryBehrend.lean RowMemoryBehrend PalomarSolution.lean; then
+            exit 1
+          else
+            test "$?" = 1
+          fi
