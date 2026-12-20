@@ -22,12 +22,16 @@ python3 -B -m unittest test_evidence
   bash ../replay_lean.sh
   lake env lean RowMemoryBehrend/VerifyAxioms.lean | tee axioms.log
   python3 ../check_axioms.py axioms.log
+  lake env lean AuditSolution.lean | tee solution.log
+  python3 -B ../check_solution.py solution.log
 )
 ```
 
 The script builds independent certificate modules sequentially before building the real-valued bridge, the root library, the solution and the audit. This trades launch overhead for fewer simultaneous certificate elaborations. It does not set a guaranteed memory limit or change Palomar's execution profile.
 
 The Lean file checks five theorem types and prints 23 dependency reports. The Python check requires each named report exactly once with the three expected axioms. It rejects missing, duplicate and unexpected reports. It is a transcript check and must follow a successful Lean invocation.
+
+The second transcript must include the three distinct solution theorems and only the same standard axioms. Run `python3 -B check_solution.py` from the root without a transcript to check the template and comparator names alone. Only the Lean command checks the proof terms. The statement file deliberately uses the solution as its only import.
 
 ## 3. Additional checker runs
 

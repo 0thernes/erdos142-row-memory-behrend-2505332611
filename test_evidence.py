@@ -41,3 +41,22 @@ class TestEvidence(unittest.TestCase):
     def test_incomplete_source_cannot_shrink_the_audit(self):
         with self.assertRaises(ValueError):
             check_axioms.check("\n".join(self.lines[1:]), self.names[1:])
+
+
+class TestSolution(unittest.TestCase):
+    def test_statement_pins(self):
+        from check_solution import expected, LEAN
+        names, source = expected()
+        self.assertEqual((LEAN / "AuditSolution.lean").read_text(encoding="utf8"), source)
+        self.assertEqual(len(names), 3)
+        self.assertNotIn("import PalomarChallenge", source)
+
+    def test_solution_reports(self):
+        from check_solution import expected
+        names, _ = expected()
+        rows = [f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in names]
+        check_axioms.check("\n".join(rows), names, count=3)
+        for bad in ([], rows[:-1], rows + rows[:1], rows[1:] + rows[1:2],
+                    [rows[0].replace("propext", "sorryAx"), *rows[1:]]):
+            with self.assertRaises(ValueError):
+                check_axioms.check("\n".join(bad), names, count=3)

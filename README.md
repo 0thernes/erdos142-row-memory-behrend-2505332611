@@ -4,6 +4,10 @@
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **GitHub:** [0thernes](https://github.com/0thernes) · **Contact:** `0_0@0thernes.art`  
 **License:** Apache-2.0
 
+[Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Claim map](CLAIMS.md) · [Replay](REPLICATION.md) · [Scope](LIMITATIONS.md)
+
+The original 37-file core audit excludes the [challenge template](lean/PalomarChallenge.lean), whose three placeholders specify the comparison targets. The [separate solution](lean/PalomarSolution.lean) supplies the proofs. The [solution audit](lean/AuditSolution.lean) imports only the solution, checks it against all three template propositions and prints each axiom list. The [verifier](check_solution.py) compares the propositions with the template and the names with the comparator configuration. A successful run establishes local statement and dependency checks. Registry acceptance and independent review remain separate.
+
 ## Summary
 
 For all sufficiently large $N$ the formalized bound is

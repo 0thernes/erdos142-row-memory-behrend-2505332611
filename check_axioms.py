@@ -10,9 +10,9 @@ REPORT = re.compile(
 )
 
 
-def check(text, expected):
-    if len(expected) != 23 or len(set(expected)) != len(expected):
-        raise ValueError("Expected 23 distinct #print axioms commands")
+def check(text, expected, *, count=23):
+    if len(expected) != count or len(set(expected)) != len(expected):
+        raise ValueError(f"Expected {count} distinct #print axioms commands")
     seen = set()
     # Lean wraps longer dependency lists across lines.
     matches = list(REPORT.finditer(text))

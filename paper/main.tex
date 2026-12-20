@@ -56,20 +56,20 @@ The manuscript has not undergone external peer review.}
 lattice blocks, Lean 4 formalization, multi-kernel verification}
 
 \begin{abstract}
-We present a complete, unconditional, end-to-end Lean~4.35.0 + Mathlib formalization of new
-world-record machine-checked asymptotic lower bounds for the maximum size $r_3(N)$ of a
+We present a Lean~4.35.0 and Mathlib formalization of
+asymptotic lower bounds for the maximum size $r_3(N)$ of a
 $3$-term arithmetic progression-free subset of $\{1,\dots,N\}$ and for $3$-AP-free subsets of
 $(\Z/m\Z)^n$ for every odd modulus $m \ge 3$. Formalized directly against verbatim Mathlib
 definitions (\texttt{rothNumberNat}, \texttt{ThreeAPFree}, \texttt{Finset.Icc}, and
-\texttt{ZMod}) across $37$ modular Lean files ($14{,}905$ lines) with zero \texttt{sorry},
+\texttt{ZMod}) in the $37$ core Lean files ($14{,}905$ lines) with zero \texttt{sorry},
 zero custom axioms, and zero \texttt{native\_decide}/\texttt{bv\_decide} (all $23/23$ audited
 declarations strictly within \texttt{[propext, Classical.choice, Quot.sound]}), we prove:
 \begin{enumerate}
   \item $r_3(N) \ge N \cdot 2^{-2.505332611\sqrt{\log_2 N}}$ for all sufficiently large $N$
   (\lid{behrend\us row\us memory\us rothNumberNat} and
-  \lid{behrend\us row\us memory\us Icc\us ThreeAPFree}), strictly surpassing our prior
-  end-to-end Lean~4 + Mathlib record ($C_2 = 2.5053376$, \texttt{SignedTowerBehrend}),
-  Strijker's Lean~4 record ($2.50735$), ZachL111's Python record ($2.5053379476$),
+  \lid{behrend\us row\us memory\us Icc\us ThreeAPFree}), with a smaller exponent than the
+  end-to-end Lean~4 + Mathlib bound ($C_2 = 2.5053376$, \texttt{SignedTowerBehrend}),
+  Strijker's Lean~4 bound ($2.50735$), ZachL111's Python bound ($2.5053379476$),
   Alex Gu's merged \texttt{teorth} PR~\#840 Python bound ($2.505333822^*$), and our prior
   Python-certified four-region cone-tower bound ($2.505332615^*$, \texttt{0TH-DISC-018});
   \item $r_3(N) \ge N \cdot \exp(-2.085826218\sqrt{\log N})$ for all sufficiently large $N$
@@ -84,13 +84,18 @@ explicit $10(d+1)^2\delta$ trimming stability, sharpened one-dimensional reducti
 (Propositions~2A--2B), one-sided chord interpolation, closed-form second-derivative mark
 concavity ($\Psi'' \le -1/32$, $\Psi_\Delta'' \le 1/200$), and a $24$-module zero-Mathlib
 pure-kernel \texttt{decide} witness on $n = 24{,}576$ ($32{,}768$-leaf depth-$15$ balanced
-\texttt{NTree} tables with $58$-digit exact integer multipliers). We also document a genuine
+\texttt{NTree} tables with $58$-digit exact integer multipliers). We also document a
 scaling bug in an integer slope predicate caught by the Lean~4 kernel during bridge assembly,
-together with multi-kernel independent verification across the full $44{,}107$-declaration
+together with a reported checker audit of the $44{,}107$-declaration
 Mathlib + certificate proof closure.
 \end{abstract}
 
 \maketitle
+
+\noindent\textbf{Scope.} The core count excludes the external comparison template,
+whose three placeholders specify the targets. The separate solution proves these
+targets using the core. Checker outcomes below describe the original audit.
+This AI-assisted preprint has not undergone peer review.
 
 \section{Introduction}\label{sec:intro}
 
@@ -115,7 +120,7 @@ Replacing Behrend spheres by recursive reflected and signed-displacement torus
 towers~\cite{Hunter2025,Strijker2026,ZachL111_2026,Gu2026} drove the best known constant $C_2$
 from $2\sqrt{2} \approx 2.82843$ down to $2.50735$ (formalized end-to-end in Lean~4 by
 Strijker~\cite{Strijker2026}), $2.5053379476$ (ZachL111~\cite{ZachL111_2026}, Python
-$M = 32{,}000$), $2.5053376$ (our prior end-to-end Lean~4 + Mathlib record
+$M = 32{,}000$), $2.5053376$ (our prior end-to-end Lean~4 + Mathlib bound
 \texttt{SignedTowerBehrend}, \texttt{0TH-DISC-019}), $2.505333822^*$ (Gu~\cite{Gu2026},
 one-row-memory $h$-state tower, unformalized Python), and $2.505332615^*$
 (\texttt{0TH-DISC-018}, Python four-region certificate with zero-Mathlib Lean algebra).
@@ -127,7 +132,7 @@ the full Haar-measure transfer, compactness potential, one-dimensional reduction
 concavity, and Green--Wolf bridge to Mathlib \texttt{rothNumberNat}; meanwhile, the best
 unconditional end-to-end Lean~4 + Mathlib formalization stood at $2.5053376$.
 
-The present work (\texttt{RowMemoryBehrend}) eliminates that divide completely. We formalize
+In \texttt{RowMemoryBehrend} we formalize
 the entire four-region one-row-memory torus tower, its Haar-measure operator recursion,
 sharpened reduction inequalities, one-sided chord interpolation, mark-region second-derivative
 concavity, pure-kernel rational witness at $n = 24{,}576$, and Green--Wolf transfer
@@ -141,8 +146,8 @@ which does not formalize the Haar-measure transfer in Lean~4).
 
 \begin{table}[ht]
 \centering
-\caption{Comparison of Behrend--Roth lower-bound exponents $C_2$ (base~$2$),
-$C_e = C_2\sqrt{\ln 2}$ (natural log), and odd-modulus base $\lambda$ in $(\Z/m\Z)^n$.
+\caption{Selected Behrend--Roth lower-bound exponents $C_2$ (base~$2$),
+$C_e$ (separately rounded natural-log bounds), and odd-modulus base $\lambda$ in $(\Z/m\Z)^n$.
 Asterisks ($^*$) mark exponents whose continuous tower / Haar-measure transfer relies on
 external Python scripts rather than an end-to-end Lean~4 + Mathlib proof on \texttt{rothNumberNat}.}\label{tab:records}
 \footnotesize
@@ -453,24 +458,24 @@ Module(s) & Lines & Role in End-to-End Proof \\
 \end{tabular}
 \end{table}
 
-\subsection{Axiom Footprint, Independent Rational Oracle, and 6-Kernel Verification}
+\subsection{Axiom Dependencies, Rational Checks and Recorded Audits}
 Running \texttt{lean} with \texttt{-D autoImplicit=false} and \texttt{-D relaxedAutoImplicit=false}
 on \lid{RowMemoryBehrend/\allowbreak VerifyAxioms.lean}
 succeeds with exit code~$0$ and prints the exact axiom footprint for all $23$ audited
 declarations (including all five verbatim Mathlib statement-fidelity pins): every single
 declaration depends strictly on \lid{[propext, Classical.choice, Quot.sound]}, with zero
 \lid{sorryAx}, zero \lid{Lean.ofReduceBool}, and zero \lid{Lean.trustCompiler}.
-Independently, our zero-float Python \lid{fractions.Fraction} oracle
-(\lid{verify\us row\us memory\us exact.py}, \lid{oracle\us receipt.json}) re-verifies the
+The rational comparisons in our Python \lid{fractions.Fraction} oracle
+(\lid{verify\us row\us memory\us exact.py}, \lid{oracle\us receipt.json}) check the
 witness file \lid{witness\us 24576\us e11.json} (SHA-256 prefix \lid{5c4e67bb\allowbreak f13bf09d}):
 all $22{,}641$ ordinary nodes pass (minimum margin over $\mathrm{aux}$: $3.322 \times 10^{-14}$),
 both breakpoints pass, all $21$ mark knots pass (minimum ratio $0.5805183451901506$), and
 all $3$ adversarial negative controls (impossible $\lambda = 0.5806$, $+1\%$ single-node
 perturbation, and invalid $\kappa = 1/10$) are rejected.
 
-To eliminate single-implementation trust, we audited \texttt{RowMemoryBehrend} together with
-our two companion December~15, 2026 Lean~4.35.0 breakthroughs (\lid{behrend\us 4c\us world\us record}
-and \lid{odd\us cycle\us infinite\us family}) across all six operational Lean~4.35.0 kernels on
+The original Windows audit tested \texttt{RowMemoryBehrend} together with
+two companion December~15, 2026 Lean~4.35.0 studies (\lid{behrend\us 4c\us world\us record}
+and \lid{odd\us cycle\us infinite\us family}) with six checker configurations on
 Windows (\texttt{lean}, \texttt{leanchecker}, \texttt{leanchecker-paranoid},
 \texttt{con-leche -{}-verified}, \texttt{con-ron -{}-verified}, and \texttt{nanoda\_bin} with
 strict \lid{permitted\us axioms = ["propext", "Classical.choice", "Quot.sound"]}). Exporting
@@ -479,14 +484,14 @@ produces a $403.8\,\mathrm{MB}$ ($7{,}680{,}490$-line, $44{,}107$-declaration) c
 pure-kernel proof closure (SHA-256 \lid{e5da78b533608d6d...}). Table~\ref{tab:kernels}
 summarizes all multi-kernel verification results (with bounded concurrency \texttt{-{}-jobs=2}
 on the $403.8\,\mathrm{MB}$ export to avoid multi-thread virtual-memory exhaustion). We also
-record an honest probe of the seventh binary \texttt{lean4lean.exe}, which fails on Windows
+record a probe of the seventh binary \texttt{lean4lean.exe}, which fails on Windows
 elan v4.35.0 across all three projects with an upstream \texttt{incompatible header}
 \texttt{.olean} error.
 
 \begin{table}[ht]
 \centering
-\caption{Multi-kernel verification summary across six operational Lean~4.35.0 kernels
-(plus honest \texttt{lean4lean.exe} Windows probe).}\label{tab:kernels}
+\caption{Reported Windows audit across six checker configurations
+(including a separate \texttt{lean4lean.exe} Windows probe).}\label{tab:kernels}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lccc@{}}
@@ -505,7 +510,7 @@ Probe: \texttt{lean4lean.exe} (Win) & Upstream \texttt{.olean} header err & Upst
 \end{tabular}
 \end{table}
 
-\subsection{Honest Epistemic Boundaries}
+\subsection{Limitations}
 We state four explicit limitations:
 (1)~Erd\H{o}s Problem~\#142 remains completely open; our theorems tighten the formal $k = 3$
 Behrend-scale lower-bound constant and do not narrow the exponential gap to Kelley--Meka upper
@@ -517,8 +522,8 @@ transfer.
 our companion Python-assisted certificate \texttt{0TH-DISC-051} at $2.505332603^*$, whose
 Haar-measure transfer is not yet formalized in Lean~4).
 (4)~This preprint is AI-assisted independent research that has not undergone external journal
-peer review; every claim rests solely on reproducible multi-kernel Lean~4 checking and
-zero-float rational replay.
+peer review. The additional checker runs describe the original environment. The three
+comparison targets can be replayed separately using \texttt{AuditSolution.lean}.
 
 \begin{thebibliography}{9}
 
