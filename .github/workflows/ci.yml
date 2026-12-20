@@ -21,6 +21,7 @@ jobs:
         run: |
           sha256sum --strict --check CHECKSUMS.sha256
           python -B -m unittest test_evidence
+          python -B check_solution.py
           python -B check_witness_tables.py
           python -B verify_row_memory_exact.py --check
           git diff --exit-code
@@ -46,10 +47,12 @@ jobs:
           lake exe cache get
       - name: Build proof and solution with bounded certificate parallelism
         run: bash ../replay_lean.sh
-      - name: Check the five statement pins and all 23 declarations
+      - name: Check the 23 core reports and three solution statements and reports
         run: |
           lake env lean RowMemoryBehrend/VerifyAxioms.lean | tee "$RUNNER_TEMP/axioms.log"
           python3 ../check_axioms.py "$RUNNER_TEMP/axioms.log"
+          lake env lean AuditSolution.lean | tee "$RUNNER_TEMP/solution.log"
+          python3 -B ../check_solution.py "$RUNNER_TEMP/solution.log"
           if grep -rnE '^[[:space:]]*(sorry|admit|axiom |native_decide|bv_decide)' RowMemoryBehrend.lean RowMemoryBehrend PalomarSolution.lean; then
             exit 1
           else

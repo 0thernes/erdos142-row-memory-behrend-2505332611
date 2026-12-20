@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 version: v0.4
 project:
-  name: 'End-to-End Row-Memory Behrend 4c Record (C_2 = 2.505332611, C_e = 2.085826218) on Verbatim Mathlib rothNumberNat'
-  description: 'Fully end-to-end machine-checked Lean 4.35.0 + Mathlib formalization proving rothNumberNat(N) >= N * 2^(-2.505332611 * sqrt(log_2 N)) and N * exp(-2.085826218 * sqrt(log N)) for all sufficiently large N via a one-row-memory asymmetric signed Behrend tower and pure-kernel n=24,576 certificate (zero sorry, zero native_decide, standard axioms only), surpassing the prior Palomar 4c entry (2.665303) by -0.1600.'
+  name: 'End-to-End Row-Memory Behrend 4c Lower Bound (C_2 = 2.505332611, C_e = 2.085826218) on Verbatim Mathlib rothNumberNat'
+  description: 'Fully end-to-end machine-checked Lean 4.35.0 + Mathlib formalization proving rothNumberNat(N) >= N * 2^(-2.505332611 * sqrt(log_2 N)) and N * exp(-2.085826218 * sqrt(log N)) for all sufficiently large N via a one-row-memory asymmetric signed Behrend tower and pure-kernel n=24,576 certificate (zero sorry, zero native_decide, standard axioms only).'
   authors:
   - Alexander Stephen Donahue
   responsible_maintainers:
@@ -69,7 +69,7 @@ automation:
     - Gemini (Antigravity)
     framework: Antigravity
     tool_setup: Lean 4.35.0 + Mathlib v4.35.0, pure-kernel decide certificates, exact rational Python oracle.
-  notes: AI-assisted research and formalization under human direction; zero sorry, zero native_decide, standard axioms only.
+  notes: AI-assisted research and formalization under human direction. The solution uses standard axioms. The separate challenge template contains three placeholders.
 review:
   status: self-assessed
   notes: Not externally peer reviewed. Independently verified with Lean 4.35.0 + Mathlib and exact zero-float Python oracle verify_row_memory_exact.py.

@@ -301,9 +301,11 @@ def verify_exact_row_memory(
     Ac_hi = g * x_chi_lo + lo + kappa
     ic_lo = int((Ac_lo - L) * n)
     ic_hi = int(-(-(Ac_hi - L) * n // 1))
-    w_chi_max = max(w[ic_lo : ic_hi + 1]) / unit
+    w_chi_max = Q(max(w[ic_lo : ic_hi + 1]), unit)
     S_chi_max = alpha0 + alpha1 * Ac_lo + res_S_exact
-    need((w_chi_max + kappa * x_chi_hi * S_chi_max) / (2 * lam) <= c_chi, "chi bound failed")
+    chi_bound = (w_chi_max + kappa * x_chi_hi * S_chi_max) / (2 * lam)
+    need(isinstance(chi_bound, Q), "chi bound must be rational")
+    need(chi_bound <= c_chi, "chi bound failed")
 
     # Mark inequalities
     h_knots = w[first : first + q + 1 : step]

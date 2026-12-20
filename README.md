@@ -4,6 +4,10 @@
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **GitHub:** [0thernes](https://github.com/0thernes) · **Contact:** `0_0@0thernes.art`  
 **License:** Apache-2.0
 
+[Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Claim map](CLAIMS.md) · [Replay](REPLICATION.md) · [Scope](LIMITATIONS.md)
+
+The original 37-file core audit excludes the [challenge template](lean/PalomarChallenge.lean), whose three placeholders specify the comparison targets. The [separate solution](lean/PalomarSolution.lean) supplies the proofs. The [solution audit](lean/AuditSolution.lean) imports only the solution, checks it against all three template propositions and prints each axiom list. The [verifier](check_solution.py) compares the propositions with the template and the names with the comparator configuration. A successful run establishes local statement and dependency checks. Registry acceptance and independent review remain separate.
+
 ## Summary
 
 For all sufficiently large $N$ the formalized bound is
@@ -25,8 +29,8 @@ The Lean 4.35.0 project uses Mathlib's `rothNumberNat` and `ThreeAPFree`. The th
 
 ## Proof structure
 
-1. **Full Four-Region One-Row-Memory Torus Tower in Lean 4 + Mathlib (`RowTowerGeom.lean`, `RowTowerVol.lean`):** Seam-free shifted coordinates $X_0 \in (0.09, 0.95) \subset (0,1)$, Lemmas 1–3, compact closed $\delta$-trimmed lattice block (`IsLatticeBlock (2^d)`), exact Haar-measure positive integral recursion `rowOp`, and explicit quadratic trimming loss bound $\operatorname{vol}(K_{d+1} \setminus \bar{K}_{d+1,\delta}) \le 10(d+1)^2\delta$ (bypassing Dominated Convergence).
-2. **Sharpened 1D Reduction, One-Sided Chord Bound, and Closed-Form Mark Concavity (`ReductionCore.lean`, `ChordLemma.lean`, `MarkConcavity.lean`):** Propositions 2A–2B with affine slope envelope $W'(s) \le \frac{13}{10} + \frac{17}{20}s$, one-sided chord bound ($K_{\mathrm{curv}} = 5/2$) across $22{,}641$ grid nodes + $2$ non-grid breakpoints, and closed-form second derivatives $\Psi''(b) \le -1/32$ and $\Psi_\Delta''(b) \le 1/200$ establishing strict concavity across all $20$ mark pieces ($21$ knots).
+1. **Geometry and volume.** [RowTowerGeom](lean/RowMemoryBehrend/RowTowerGeom.lean) gives a compact trimmed lattice block with dilation $2^d$ in dimension $d+1$. [RowTowerVol](lean/RowMemoryBehrend/RowTowerVol.lean) proves the integral recursion and bounds the volume removed by $10(d+1)^2\delta$ for a valid state with $0<\delta\le 1/20$ and $\lvert b(t)x-1/2\rvert\ge\delta$. The initial state satisfies this separation condition.
+2. **Interpolation.** [ChordLemma](lean/RowMemoryBehrend/ChordLemma.lean) uses the curvature bound $5/2$ on the ordinary sheet. At the 22,641 grid nodes the auxiliary rate supplies the slack. The two non-grid breakpoints use a direct margin of $5/(16n^2)$ above $\lambda W$. On each of the 20 mark pieces, [MarkConcavity](lean/RowMemoryBehrend/MarkConcavity.lean) proves continuity on the closed interval and $M''\le0$ on its interior. Hence the 21 knot checks suffice.
 3. **24-Module Zero-Mathlib Pure-Kernel Certificate (`CertCore.lean`, `WitnessW/S/S2/S3.lean`, `WitnessChecks.lean`, `MarkChecks.lean`, `Cert00..15.lean`, `CertAll.lean`):** Depth-15 ($32{,}768$-leaf) balanced `NTree` witness & prefix-sum tables, $58$-digit exact common denominator (`D_ORD`), $O(N)$ lockstep walks, and zero-`native_decide` pure-kernel `decide` proofs bridged to real piecewise polynomials $(W, P, H, J)$ in `BridgeCore.lean` & `PiecewiseBridge.lean`.
 4. **Genuine Formalization Bug Caught by Lean's Kernel:** While proving the bridge to `WitnessHyp.W_affine_slope`, Lean rejected an initial integer slope check in `WitnessChecks.lean` that omitted one factor of $n = 24{,}576$ (`100 * nC * diff` vs. `100 * nC * nC * diff`); correcting it and re-verifying all `3,951/3,951` affine-slope cells (worst cell `i = 4309`, relative margin `2.704e-7`) eliminated a silent $24{,}576\times$ slack that an unbridged script would have missed.
 

@@ -10,6 +10,8 @@ The revised [paper](paper/main.pdf) and [source](paper/main.tex) supersede the e
 - **Trimming.** The volume-loss estimate in [RowTowerVol.lean](lean/RowMemoryBehrend/RowTowerVol.lean) assumes $|b(t)x-1/2|\ge\delta$ in addition to validity of the state and $0<\delta\le 1/20$. The initial state satisfies this condition. A recursive state exactly on the cut is excluded by the trimmed definition.
 - **Comparisons.** Five declarations compare fixed decimal constants. Only two of the named comparison declarations establish strict eventual inequalities for the Roth number. See [Main.lean](lean/RowMemoryBehrend/Main.lean).
 - **Tables.** The JSON witness has 32,769 grid values. Each depth-15 tree has 32,768 left-endpoint leaves. Each prefix recurrence compares 32,767 adjacent pairs because the last leaf has no successor in the tree. The new [table reader](check_witness_tables.py) reconstructs all four arrays and checks their order and values. The minimum affine-slope slack is 17,967,231,950,796,800 at cell 4,309.
+- **Coefficient.** The negative-side coefficient is $4147/100000$. The previous denominator of 10000 made it ten times too large in print. Both [the real definition](lean/RowMemoryBehrend/Params.lean) and [its rational implementation](lean/RowMemoryBehrend/CertCore.lean) use the correct value.
+- **Interpolation.** The grid and breakpoint tests use different margins. At each non-grid breakpoint the comparison is against $\lambda W+5/(16n^2)$. On each mark interval the proof uses continuity up to the endpoints and a nonpositive second derivative in the interior. It needs no derivative at the knots.
 
 ## Reproduction
 

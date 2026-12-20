@@ -97,8 +97,8 @@ $N\,2^{-C\sqrt{\log_2 N}}$ for every
 \]
 The odd-modulus transfer used in this paper requires $c=2^d$ for a
 nonnegative integer $d$. In particular $c$ is invertible modulo every odd
-$m$. With the strict inequality $\operatorname{vol}(B)>r^D$ and $r>0$,
-that transfer gives the eventual bound $(rm)^n$ for each fixed odd $m\ge3$.
+$m$. With the strict inequality $\operatorname{vol}(B)>\rho^D$ and $\rho>0$,
+that transfer gives the eventual bound $(\rho m)^n$ for each fixed odd $m\ge3$.
 The distinction between a strict and a weak volume hypothesis matters here.
 
 \subsection{What the numerical comparisons establish}
@@ -252,19 +252,19 @@ $0<\delta\le1/20$, the trimming estimate
 (\lid{volume\us inRowTower\us sdiff\us closedTrim\us le}) is
 \[
   \operatorname{vol}\!\bigl(K_{d+1}(x,t,\sigma,h) \setminus \bar{K}_{d+1,\delta}(x,t,\sigma,h)\bigr)
-  \;\le\; 10(d+1)^2\,\delta,
+  \;\le\; 10(d+1)^2\,\delta.
 \]
 The extra separation hypothesis holds at the initial state $x=t=h=0$,
 $\sigma=1$. It is essential to the argument because a state on the cut
 is excluded by trimming, however small $\delta$ is.
 
-Fix $0<r<\lambda$. The certificate gives
+Fix $0<\rho<\lambda$. The certificate gives
 $c_0=1/50<f_{\mathrm{norm}}(0,0,0)/3$. Choose $d$ so that
-$r^{d+1}<c_0\lambda^d$, possible since $(\lambda/r)^d$ is unbounded.
+$\rho^{d+1}<c_0\lambda^d$, possible since $(\lambda/\rho)^d$ is unbounded.
 Choose $\delta$ such that $0<\delta\le1/20$ and
-$10(d+1)^2\delta<c_0\lambda^d-r^{d+1}$. Subtraction then gives
-$\operatorname{vol}(\bar K_{d+1,\delta}(0,0,1,0))>r^{d+1}$.
-Thus the dimension and the trimmed block can depend on $r$
+$10(d+1)^2\delta<c_0\lambda^d-\rho^{d+1}$. Subtraction then gives
+$\operatorname{vol}(\bar K_{d+1,\delta}(0,0,1,0))>\rho^{d+1}$.
+Thus the dimension and the trimmed block can depend on $\rho$
 (\lid{exists\us rowMemory\us latticeBlock}).
 
 \section{Sharpened Reduction, Chord Bound, Mark Concavity, and Pure-Kernel Witness}\label{sec:cert}
@@ -288,7 +288,7 @@ $f_{\mathrm{norm}} = \frac{1}{2}f$):
   $R^*_b W(x) = R_b W(x) + \Delta_b(x)$ (\texttt{RstarFun}) combines the base four-endpoint
   operator $R_b W(x) = \frac{1}{4}(2(P(U) - P(A)) + P(D) - P(E))$ with the exact second-order
   memory correction $\Delta_b(x)$ using split one-sided $\chi$-constants
-  $\chi_- = \frac{4147}{10000}$ ($x \le 0$) and $\chi_+ = \frac{311}{2500}$ ($x > 0$).
+  $\chi_- = \frac{4147}{100000}$ ($x \le 0$) and $\chi_+ = \frac{311}{2500}$ ($x > 0$).
   \item \emph{Region~3 ($0 < t \le T$, $b(t)x > \frac{1}{2}$):}
   $f(x, t, 0) = H_{\mathrm{mark}}(W, \min(T, b(t)x - \frac{1}{2}))$, where
   $H_{\mathrm{mark}}(W, t) := W(\frac{1}{2B} + \frac{t}{B})$.
@@ -316,9 +316,12 @@ Two continuum interpolation modules lift finitely many grid checks to all real s
     \frac{K_{\mathrm{curv}}}{8 n^2} \;=\; \frac{5}{16 \cdot 24576^2}
     \;\le\; \frac{3}{20}(\mathrm{aux} - \lambda) \;\le\; (\mathrm{aux} - \lambda) W(x)
   \]
-  (\lid{chord\us allowance\us bound}), verifying $R^*_B W \ge \mathrm{aux}\cdot W$ at all
-  $22{,}641$ grid nodes and both breakpoints implies $R^*_B W(x) \ge \lambda W(x)$ for every
-  real $x \in [L, \frac{1}{2B}]$ (\lid{ord\us Rstar\us ge\us lam\us W}).
+  (\lid{chord\us allowance\us bound}), the grid checks
+  $R^*_B W\ge\mathrm{aux}\cdot W$ supply the required margin at
+  $22{,}641$ nodes. At each non-grid breakpoint the checker instead
+  verifies $R^*_B W\ge\lambda W+K_{\mathrm{curv}}/(8n^2)$ directly.
+  Interpolation gives $R^*_B W(x)\ge\lambda W(x)$ on $[L,1/(2B)]$
+  (\lid{ord\us Rstar\us ge\us lam\us W}).
   \item \textbf{Mark sheet (\lid{MarkConcavity.lean}):} On marked steps
   ($b(t)x > \frac{1}{2}$), $\mathcal{T} f(x,t,h) = \widehat{G}(t'(x,t))$ where
   $\widehat{G}(t) = \frac{3}{4}\!\left(\frac{2}{3} + \frac{\mathrm{area} - \frac{1}{2} - T}{b(t)}
@@ -329,8 +332,9 @@ Two continuum interpolation modules lift finitely many grid checks to all real s
   $\Psi''(b) \le -\frac{1}{32}$ (\lid{PsiBase\us second\us deriv}) and
   $\Psi_\Delta''(b) \le \frac{1}{200}$ (\lid{PsiDelta\us second\us deriv}). On each of the
   $20$ affine mark pieces $[t_m, t_{m+1}]$ ($t_m = m T / 20$), where $H_{\mathrm{mark}}(W, t)$
-  is affine, $M(t) = b(t)(\widehat{G}(t) - \lambda H_{\mathrm{mark}}(W, t))$ satisfies
-  $M''(t) < 0$, so non-negativity at the $21$ knots $t_0,\dots,t_{20}$ forces
+  is affine, $M(t) = b(t)(\widehat{G}(t) - \lambda H_{\mathrm{mark}}(W, t))$
+  is continuous and satisfies $M''(t)\le0$ in the interior. Thus
+  non-negativity at the $21$ knots $t_0,\dots,t_{20}$ forces
   $\widehat{G}(t) \ge \lambda H_{\mathrm{mark}}(W, t)$ for all $t \in [0, T]$
   (\lid{mark\us GHat\us ge\us lam\us H}), completing \lid{subEigenNorm\us valid}.
 \end{enumerate}
@@ -384,11 +388,11 @@ and therefore
 \]
 The proofs in \lid{Main.lean} clear denominators before comparing
 squares. Both upper bounds are strictly positive.
-For the interval estimate take $r=\lambda^*$ in the block construction
-and $v=r^{d+1}$ in the transfer. The factor $d+1$ cancels in
+For the interval estimate take $\rho=\lambda^*$ in the block construction
+and $v=\rho^{d+1}$ in the transfer. The factor $d+1$ cancels in
 $(d+1)^{-1}\log_2(1/v)$. The natural-log form also follows by the
 strict numerical comparison $2.505332611\sqrt{\log 2}<2.085826218$.
-The group theorem uses a separate instantiation with $r=0.58051834$.
+The group theorem uses a separate instantiation with $\rho=0.58051834$.
 Each rate lies strictly below $\lambda$.
 
 \section{Formal verification and reproducibility}\label{sec:formal}
@@ -448,9 +452,15 @@ lake exe cache get
 bash ../replay_lean.sh
 lake env lean RowMemoryBehrend/VerifyAxioms.lean | tee axioms.log
 python3 ../check_axioms.py axioms.log
+lake env lean AuditSolution.lean | tee solution.log
+python3 -B ../check_solution.py solution.log
 \end{verbatim}
-The build script serializes the independent certificate modules.
-This limits concurrency without weakening the propositions being checked.
+The build checks one certificate module at a time.
+In a separate step, \lid{AuditSolution.lean} imports the solution and checks
+three terms against their target types. The last script compares the
+statements with the challenge template, the names with the comparator
+configuration and the three dependency reports with the expected axioms.
+The template contains placeholders and lies outside the proof.
 
 \subsection{Scope and limitations}
 The earlier local checker results in \lid{MULTI\us KERNEL\us AUDIT.json}

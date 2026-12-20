@@ -7,6 +7,25 @@ import check_axioms
 from check_witness_tables import compare_tree, tables
 
 
+class TestManuscript(unittest.TestCase):
+    def test_chi_coefficients(self):
+        """Check the sign convention and both denominators where they are printed."""
+        import json
+        root = Path(__file__).resolve().parent
+        lean = root / "lean" / "RowMemoryBehrend"
+        tex = (root / "paper" / "main.tex").read_text(encoding="utf8")
+        params = (lean / "Params.lean").read_text(encoding="utf8")
+        cert = (lean / "CertCore.lean").read_text(encoding="utf8")
+        witness = json.loads((root / "witness_24576_e11.json").read_text(encoding="utf8"))
+        for sign, name, num, den in [("-", "Neg", 4147, 100000), ("+", "Pos", 311, 2500)]:
+            with self.subTest(sign=sign):
+                self.assertEqual(witness["chi_" + name.lower()], [num, den])
+                self.assertIn(f"def χ{name}C : ℝ := ({num} : ℝ) / {den}", params)
+                self.assertIn(f"def qChi{name} : QInt := ⟨{num}, {den}⟩", cert)
+                pattern = r"\\chi_" + re.escape(sign) + r"\s*=\s*\\frac\{(\d+)\}\{(\d+)\}"
+                self.assertEqual(re.findall(pattern, tex), [(str(num), str(den))])
+
+
 class TestWitnessTables(unittest.TestCase):
     tree = """def pair : NTree := .node (.leaf 2) (.leaf 5)
 def root : NTree := .node pair (.node (.leaf 7) (.leaf 9))
@@ -64,3 +83,22 @@ class TestEvidence(unittest.TestCase):
     def test_incomplete_source_cannot_shrink_the_audit(self):
         with self.assertRaises(ValueError):
             check_axioms.check("\n".join(self.lines[1:]), self.names[1:])
+
+
+class TestSolution(unittest.TestCase):
+    def test_statement_pins(self):
+        from check_solution import expected, LEAN
+        names, source = expected()
+        self.assertEqual((LEAN / "AuditSolution.lean").read_text(encoding="utf8"), source)
+        self.assertEqual(len(names), 3)
+        self.assertNotIn("import PalomarChallenge", source)
+
+    def test_solution_reports(self):
+        from check_solution import expected
+        names, _ = expected()
+        rows = [f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in names]
+        check_axioms.check("\n".join(rows), names, count=3)
+        for bad in ([], rows[:-1], rows + rows[:1], rows[1:] + rows[1:2],
+                    [rows[0].replace("propext", "sorryAx"), *rows[1:]]):
+            with self.assertRaises(ValueError):
+                check_axioms.check("\n".join(bad), names, count=3)

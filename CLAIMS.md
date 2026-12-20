@@ -1,5 +1,7 @@
 # Claims Matrix — `RowMemoryBehrend`
 
+Paths for Lean modules are relative to [lean](lean/). The [historical checker audit](MULTI_KERNEL_AUDIT.json) covers the 37-file core. Numerical comparisons do not establish historical priority.
+
 | Claim ID | Statement | Verification Tier | Exact Artifact |
 |---|---|---|---|
 | **B7-C1** | `∃ N₀, ∀ N ≥ N₀, N * 2 ^ (-2.505332611 * √(log₂ N)) ≤ rothNumberNat N` | **Machine-checked Lean 4.35.0 + Mathlib (`[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero `native_decide`), multi-kernel audited** | `RowMemoryBehrend/Main.lean` (`behrend_row_memory_rothNumberNat`), `VerifyAxioms.lean`, `MULTI_KERNEL_AUDIT.json` |
