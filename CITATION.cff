@@ -7,10 +7,9 @@ authors:
     given-names: Alexander Stephen
     orcid: "https://orcid.org/0009-0006-8168-9648"
     affiliation: "Independent Researcher, Spokane, Washington, USA"
-    email: "0_0@0thernes.art"
 date-released: "2026-12-15"
 license: Apache-2.0
-repository-code: "https://github.com/0thernes/erdos-142-atlas"
+repository-code: "https://github.com/0thernes/erdos142-row-memory-behrend-2505332611"
 keywords:
   - Erdos Problem 142
   - Roth numbers
