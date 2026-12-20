@@ -21,6 +21,7 @@ jobs:
         run: |
           sha256sum --strict --check CHECKSUMS.sha256
           python -B -m unittest test_evidence
+          python -B check_witness_tables.py
           python -B verify_row_memory_exact.py --check
           git diff --exit-code
 

@@ -46,7 +46,7 @@ The [recorded audit](MULTI_KERNEL_AUDIT.json) describes an earlier local run. Th
   6. `nanoda_bin.exe` (Rust, strict `permitted_axioms = ["propext", "Classical.choice", "Quot.sound"]`): **PASS** (`rc=0`, `1,259.46s`, `Checked 46018 declarations with no typechecker errors`).
   - *Honest Windows probe:* `lean4lean.exe` fails on Windows elan `v4.35.0` with upstream `.olean` `incompatible header`.
 - **Rational witness replay (`verify_row_memory_exact.py`, `oracle_receipt.json`):** Re-verifies `witness_24576_e11.json` (`sha256: 5c4e67bbf13bf09d2c5b2b6e0583b02a421d582326117925c494e79471f4ad90`), `22,641/22,641` ordinary nodes (`min_ord_margin_over_aux = 3.322e-14`), `2/2` breakpoints, `21/21` mark knots (`min_mark_ratio = 0.5805183451901506`), and rejects `3/3` adversarial negative controls (`status: PASS`).
-- **White Paper:** `paper/main.pdf` (AMS-LaTeX, 7 pages, compiled via Tectonic with zero overfull hboxes and visually audited page-by-page).
+- **White paper** · [Revised PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Corrections and evidence](ERRATA.md)
 
 ## Scope
 

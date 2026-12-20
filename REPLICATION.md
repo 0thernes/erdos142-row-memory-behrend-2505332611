@@ -78,8 +78,11 @@ nanoda_bin nanoda_config.json
 
 ## 4. Replay the deposited witness and three negative controls
 ```bash
+python3 -B check_witness_tables.py
 python3 -B verify_row_memory_exact.py --check
 ```
+
+The first command reconstructs the three prefix tables from the deposited ordinates. It follows the generated Lean constructor trees in reference order and checks all 131,072 leaves and the minimum affine-slope margin. Its parser recognizes the current generator's restricted syntax. A Lean build separately checks what those terms mean.
 
 This compares the full result with [oracle_receipt.json](oracle_receipt.json), ignoring only elapsed time. It checks 22,641 ordinary nodes, two breakpoints and 21 mark knots. All three negative controls must fail for their recorded reasons. Inequalities use rational arithmetic. Decimal diagnostics use floating point.
 

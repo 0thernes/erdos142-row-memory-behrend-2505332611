@@ -4,6 +4,29 @@ import re
 import unittest
 
 import check_axioms
+from check_witness_tables import compare_tree, tables
+
+
+class TestWitnessTables(unittest.TestCase):
+    tree = """def pair : NTree := .node (.leaf 2) (.leaf 5)
+def root : NTree := .node pair (.node (.leaf 7) (.leaf 9))
+end RowMemoryBehrend.Cert"""
+
+    def test_order_and_shape(self):
+        compare_tree(self.tree, "root", 2, [2, 5, 7, 9])
+        for bad in [self.tree.replace(".leaf 5", ".leaf 6"),
+                    self.tree.replace(".node pair (.node (.leaf 7) (.leaf 9))",
+                                      ".node (.node (.leaf 7) (.leaf 9)) pair"),
+                    self.tree.replace(".node pair", ".node (.leaf 1)"),
+                    self.tree.replace(".node pair", ".node unknown")]:
+            with self.subTest(source=bad), self.assertRaises(ValueError):
+                compare_tree(bad, "root", 2, [2, 5, 7, 9])
+
+    def test_prefixes_stop_at_last_left_endpoint(self):
+        self.assertEqual(tables([2, 5, 7, 9]), {
+            "W": [2, 5, 7], "S": [0, 7, 19],
+            "S2": [0, 9, 47], "S3": [0, 11, 111],
+        })
 
 
 class TestEvidence(unittest.TestCase):

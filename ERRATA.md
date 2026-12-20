@@ -1,0 +1,18 @@
+# Corrections to the row-memory preprint
+
+The revised [paper](paper/main.pdf) and [source](paper/main.tex) supersede the exposition in [the earlier edition](https://github.com/0thernes/erdos142-row-memory-behrend-2505332611/tree/935a6abc80b40e8382ab6f988d7acf672a24936c). The Lean propositions and the deposited witness have not changed.
+
+## Mathematical scope
+
+- **Rate and constant.** The sub-eigenfunction gives a lower growth rate. It does not identify the operator's spectral radius. The coefficient 2.505332611 is admissible for the eventual integer lower bound. Optimality and priority remain unproved.
+- **Transfer.** In [LatticeBridge.lean](lean/RowMemoryBehrend/LatticeBridge.lean), the integer theorem uses a positive dilation, a weak volume inequality and a strict inequality on the exponent. The group theorem uses a power-of-two dilation, a strict volume inequality and an odd modulus of at least three. The dimension may depend on the desired rate.
+- **Indexing.** At recursion depth $d+1$, the input has dimension $d+2$ and the tail has dimension $d+1$. The old branch formulas assigned the wrong dimension to their tails. Compare [the recursion](lean/RowMemoryBehrend/RowTowerGeom.lean).
+- **Trimming.** The volume-loss estimate in [RowTowerVol.lean](lean/RowMemoryBehrend/RowTowerVol.lean) assumes $|b(t)x-1/2|\ge\delta$ in addition to validity of the state and $0<\delta\le 1/20$. The initial state satisfies this condition. A recursive state exactly on the cut is excluded by the trimmed definition.
+- **Comparisons.** Five declarations compare fixed decimal constants. Only two of the named comparison declarations establish strict eventual inequalities for the Roth number. See [Main.lean](lean/RowMemoryBehrend/Main.lean).
+- **Tables.** The JSON witness has 32,769 grid values. Each depth-15 tree has 32,768 left-endpoint leaves. Each prefix recurrence compares 32,767 adjacent pairs because the last leaf has no successor in the tree. The new [table reader](check_witness_tables.py) reconstructs all four arrays and checks their order and values. The minimum affine-slope slack is 17,967,231,950,796,800 at cell 4,309.
+
+## Reproduction
+
+Use [the reproduction guide](REPLICATION.md). The earlier command without options regenerates a separate witness. The read-only replay now checks the deposited witness and all three negative controls against their receipt. The transcript checker requires 23 distinct declarations with their expected dependencies. The five type checks are separate examples.
+
+The original runner shutdown and Palomar memory failure are documented in the [README](README.md). Local checker reports establish only the checks recorded there. No registry certificate, external peer review or solution of the unrestricted problem is claimed.
