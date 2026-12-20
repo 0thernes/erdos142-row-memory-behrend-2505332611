@@ -27,6 +27,12 @@ The Lean 4.35.0 project uses Mathlib's `rothNumberNat` and `ThreeAPFree`. The th
 | `behrend_row_memory_odd_modulus` | `∀ odd m ≥ 3, ∃ N₀, ∀ n ≥ N₀, ∃ A ⊆ (ZMod m)^n, ThreeAPFreeZMod m n A ∧ (0.58051834 * m)^n ≤ A.card` | Improves on `0TH-DISC-019` (`0.580517 * m`) and `dhrstrijker` (`0.58002 * m`) |
 | `beats_behrend4c_2505332615_asymptotic`, `beats_signed_tower_25053376_asymptotic` | Strict asymptotic domination over `2.505332615` and `2.5053376` | Direct formal comparison theorems |
 
+## Why the separation hypothesis matters
+
+At the valid state $(647/1536,0,1,0)$, a tower of depth one has volume $1/4$ and its closed trim is empty for every $\delta>0$. No linear estimate $C\delta$ with a fixed constant can bound this loss at all sufficiently small scales. The initial state of the construction satisfies the required separation.
+
+[Proof in Lean](lean/TrimCut.lean) · [One-page derivation](paper/TrimCut.pdf) · [LaTeX](paper/TrimCut.tex) · [Corrections](ERRATA.md)
+
 ## Proof structure
 
 1. **Geometry and volume.** [RowTowerGeom](lean/RowMemoryBehrend/RowTowerGeom.lean) gives a compact trimmed lattice block with dilation $2^d$ in dimension $d+1$. [RowTowerVol](lean/RowMemoryBehrend/RowTowerVol.lean) proves the integral recursion and bounds the volume removed by $10(d+1)^2\delta$ for a valid state with $0<\delta\le 1/20$ and $\lvert b(t)x-1/2\rvert\ge\delta$. The initial state satisfies this separation condition.

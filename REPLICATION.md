@@ -9,7 +9,10 @@ Run the commands from the repository root in a clean checkout. The checksums use
 - Optional: Tectonic or TeX Live (`pdflatex`) to recompile `paper/main.tex`
 - Optional (for multi-kernel verification): `leanchecker`, `leanchecker-paranoid`, `leanexport`, `con-leche`, `con-ron`, and `nanoda_bin` built separately for compatibility with Lean `v4.35.0`
 
-## 2. Reproduce Lean 4 Formal Proof & Axiom Audit
+## 2. Reproduce the Lean proof and check its dependencies
+
+The [trimming supplement](paper/TrimCut.pdf) can also be checked on its own. From the `lean/` directory, run `lake exe cache get`, `lake build RowMemoryBehrend.RowTowerVol` and `lake env lean TrimCut.lean`. Both reports must list only `propext`, `Classical.choice` and `Quot.sound`. The full replay below checks the two names and axiom sets automatically. From the repository root, `tectonic paper/TrimCut.tex` rebuilds the note.
+
 From the repository root, verify the distribution first.
 
 ```bash
@@ -21,7 +24,8 @@ python3 -B -m unittest test_evidence
   lake exe cache get
   bash ../replay_lean.sh
   lake env lean RowMemoryBehrend/VerifyAxioms.lean | tee axioms.log
-  python3 ../check_axioms.py axioms.log
+  lake env lean TrimCut.lean | tee trim.log
+  python3 ../check_axioms.py axioms.log --trim trim.log
   lake env lean AuditSolution.lean | tee solution.log
   python3 -B ../check_solution.py solution.log
 )
@@ -29,7 +33,7 @@ python3 -B -m unittest test_evidence
 
 The script builds independent certificate modules sequentially before building the real-valued bridge, the root library, the solution and the audit. This trades launch overhead for fewer simultaneous certificate elaborations. It does not set a guaranteed memory limit or change Palomar's execution profile.
 
-The Lean file checks five theorem types and prints 23 dependency reports. The Python check requires each named report exactly once with the three expected axioms. It rejects missing, duplicate and unexpected reports. It is a transcript check and must follow a successful Lean invocation.
+The core audit checks five theorem types and prints 23 dependency reports. The Python check requires each named report exactly once with the three expected axioms. It rejects missing, duplicate and unexpected reports. It is a transcript check and must follow a successful Lean invocation.
 
 The second transcript must include the three distinct solution theorems and only the same standard axioms. Run `python3 -B check_solution.py` from the root without a transcript to check the template and comparator names alone. Only the Lean command checks the proof terms. The statement file deliberately uses the solution as its only import.
 

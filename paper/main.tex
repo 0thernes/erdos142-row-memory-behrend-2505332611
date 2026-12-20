@@ -254,9 +254,11 @@ $0<\delta\le1/20$, the trimming estimate
   \operatorname{vol}\!\bigl(K_{d+1}(x,t,\sigma,h) \setminus \bar{K}_{d+1,\delta}(x,t,\sigma,h)\bigr)
   \;\le\; 10(d+1)^2\,\delta.
 \]
-The extra separation hypothesis holds at the initial state $x=t=h=0$,
-$\sigma=1$. It is essential to the argument because a state on the cut
-is excluded by trimming, however small $\delta$ is.
+The initial state $(0,0,1,0)$ satisfies the separation hypothesis.
+At $(647/1536,0,1,0)$, however, $b(0)x=1/2$. For $d=1$ the two branches
+have widths $1/2$ and $1/4$ and tail volume $1/3$. Every positive trim
+removes the entire volume $1/4$. Thus no bound $C\delta$ can hold uniformly
+over valid states, even at depth one (see the supplement and \lid{TrimCut.lean}).
 
 Fix $0<\rho<\lambda$. The certificate gives
 $c_0=1/50<f_{\mathrm{norm}}(0,0,0)/3$. Choose $d$ so that
@@ -451,7 +453,8 @@ set -euo pipefail
 lake exe cache get
 bash ../replay_lean.sh
 lake env lean RowMemoryBehrend/VerifyAxioms.lean | tee axioms.log
-python3 ../check_axioms.py axioms.log
+lake env lean TrimCut.lean | tee trim.log
+python3 ../check_axioms.py axioms.log --trim trim.log
 lake env lean AuditSolution.lean | tee solution.log
 python3 -B ../check_solution.py solution.log
 \end{verbatim}

@@ -47,13 +47,14 @@ jobs:
           lake exe cache get
       - name: Build proof and solution with bounded certificate parallelism
         run: bash ../replay_lean.sh
-      - name: Check the 23 core reports and three solution statements and reports
+      - name: Check 23 core, 2 trimming and 3 solution reports
         run: |
           lake env lean RowMemoryBehrend/VerifyAxioms.lean | tee "$RUNNER_TEMP/axioms.log"
-          python3 ../check_axioms.py "$RUNNER_TEMP/axioms.log"
+          lake env lean TrimCut.lean | tee "$RUNNER_TEMP/trim.log"
+          python3 ../check_axioms.py "$RUNNER_TEMP/axioms.log" --trim "$RUNNER_TEMP/trim.log"
           lake env lean AuditSolution.lean | tee "$RUNNER_TEMP/solution.log"
           python3 -B ../check_solution.py "$RUNNER_TEMP/solution.log"
-          if grep -rnE '^[[:space:]]*(sorry|admit|axiom |native_decide|bv_decide)' RowMemoryBehrend.lean RowMemoryBehrend PalomarSolution.lean; then
+          if grep -rnE '^[[:space:]]*(sorry|admit|axiom |native_decide|bv_decide)' RowMemoryBehrend.lean RowMemoryBehrend PalomarSolution.lean TrimCut.lean; then
             exit 1
           else
             test "$?" = 1

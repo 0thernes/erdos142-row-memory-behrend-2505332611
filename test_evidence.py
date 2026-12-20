@@ -7,6 +7,36 @@ import check_axioms
 from check_witness_tables import compare_tree, tables
 
 
+class TestTrimming(unittest.TestCase):
+    def test_trim_reports(self):
+        lines = [f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+                 for name in check_axioms.TRIM_TARGETS]
+        report = "\n".join(lines)
+        check_axioms.check_trim(report)
+        for bad in ("", lines[0], report.replace("propext", "sorryAx"),
+                    report.replace("Quot.sound", "Quot.sound, Lean.trustCompiler"),
+                    report + "\n" + lines[0]):
+            with self.subTest(report=bad), self.assertRaises(ValueError):
+                check_axioms.check_trim(bad)
+
+    def test_cut_volume(self):
+        """Recalculate both branches using widths in y, before the affine maps."""
+        from fractions import Fraction as Q
+        x, b, g = Q(647, 1536), Q(768, 647), Q(-768, 4529)
+        half = Q(1, 2)
+        self.assertEqual(b*x, half)
+        u = (b-g)*x/2
+        p = max(0, min(u-Q(1, 4), -g*x/2))
+        low = min(half+p, half+u) - p
+        high = min(Q(3, 4)+p, half+u) - (half+p)
+        self.assertEqual((low, high), (half, Q(1, 4)))
+        untrimmed = (low+high)*Q(1, 3)
+        self.assertEqual(untrimmed, Q(1, 4))
+        delta = Q(1, 1000)
+        self.assertLess(abs(b*x-half), delta)
+        self.assertGreater(untrimmed, 40*delta)
+
+
 class TestManuscript(unittest.TestCase):
     def test_chi_coefficients(self):
         """Check the sign convention and both denominators where they are printed."""

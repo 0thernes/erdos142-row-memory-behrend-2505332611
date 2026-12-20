@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Why the trimming estimate needs separation},
+  pdfsubject={Supplement to Row-memory lower bounds for three-term arithmetic progression-free sets}
+}
+\pagestyle{empty}
+\begin{document}
+\noindent{\small\scshape Row-memory lower bounds \hfill Supplement on the trimming estimate}
+\medskip\hrule
+\section*{Why the trimming estimate needs separation}
+
+Write $K_{d+1}$ and $\overline K_{d+1,\delta}$ for the row-memory tower and
+its closed trim at the same state. For a valid state $(x,t,\sigma,h)$ with
+$0<\delta\le 1/20$ and $|b(t)x-1/2|\ge\delta$, the trimming estimate gives
+\[
+   \operatorname{vol}\bigl(K_{d+1}\setminus\overline K_{d+1,\delta}\bigr)
+   \le 10(d+1)^2\delta.
+\]
+The separation assumption holds at the initial state $(0,0,1,0)$.
+Dropping it for arbitrary valid states would make the estimate false.
+
+\paragraph{A state on the cut.}
+Take $d=1$ and $(x,t,\sigma,h)=(647/1536,0,1,0)$. The state is valid since
+$\sigma=1$, $-1/2\le x\le 5/6$ and $t=h=0$. With $B=768/647$, $g=-768/4529$
+and $b(t)=B(1-3t)$,
+\[
+   b(0)x=Bx=\frac12,\qquad gx=-\frac1{14}.
+\]
+At positive depth the first condition of the closed trim is
+$b(t)x\le 1/2-\delta$ or $b(t)x\ge 1/2+\delta$.
+Both alternatives fail for every $\delta>0$, so $\overline K_{2,\delta}=\varnothing$.
+
+\paragraph{Exact untrimmed volume.}
+At this state the shift vanishes and the next mark is $t'=0$. The two
+parameters controlling the branch intervals are
+\[
+  u=\frac{B-g}{2}x=\frac27,\qquad
+  p=\max\left\{0,\min\left\{u-\frac14,-\frac{gx}{2}\right\}\right\}=\frac1{28}.
+\]
+Since $1/2+u=3/4+p$, the low and high intervals in the shifted coordinate $y$ are
+\[
+   (p,1/2+p)=(1/28,15/28),\qquad
+   (1/2+p,3/4+p)=(15/28,22/28).
+\]
+The maps $y\mapsto gx+2y-1/3$ and $y\mapsto-2gx+8/3-4y$ take their
+respective intervals onto $(-1/3,2/3)$. Each tail has base volume $1/3$.
+The volume recursion, with inverse Jacobian factors $1/2$ and $1/4$, gives
+\[
+ \operatorname{vol}(K_2)
+ =\frac12\int_{-1/3}^{2/3}\frac13\,\mathrm{d}s
+  +\frac14\int_{-1/3}^{2/3}\frac13\,\mathrm{d}s
+ =\frac14.
+\]
+For $\delta=1/1000$ the loss is therefore $1/4>1/25=10(1+1)^2\delta$.
+
+\paragraph{Arbitrarily small trims.}
+For any $C>0$ and $\delta_0>0$, choose
+\[
+ \delta=\min\left\{\delta_0,\frac1{20},\frac1{8C}\right\}.
+\]
+Then $0<\delta\le\min\{\delta_0,1/20\}$ and $C\delta\le1/8<1/4$.
+Thus every proposed linear bound fails at this state for arbitrarily small
+positive trims. The constant loss also precludes any uniform upper bound
+tending to zero over all valid states.
+
+\medskip\hrule\medskip
+\noindent\small
+\textbf{Lean verification.} In \texttt{TrimCut.lean}, within the
+\texttt{RowMemoryBehrend} namespace,\\
+\texttt{trimming\_cut\_counterexample} proves validity, the cut equality, emptiness
+for every positive trim, the exact volume and the strict violation at $\delta=1/1000$.
+The theorem \texttt{trimming\_cut\_no\_uniform\_linear\_bound} treats all positive
+$C$ and $\delta_0$. The tower definitions and volume recursion are in
+\texttt{RowTowerGeom.lean} and \texttt{RowTowerVol.lean}, respectively.
+\end{document}

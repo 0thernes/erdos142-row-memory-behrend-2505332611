@@ -13,6 +13,12 @@ The revised [paper](paper/main.pdf) and [source](paper/main.tex) supersede the e
 - **Coefficient.** The negative-side coefficient is $4147/100000$. The previous denominator of 10000 made it ten times too large in print. Both [the real definition](lean/RowMemoryBehrend/Params.lean) and [its rational implementation](lean/RowMemoryBehrend/CertCore.lean) use the correct value.
 - **Interpolation.** The grid and breakpoint tests use different margins. At each non-grid breakpoint the comparison is against $\lambda W+5/(16n^2)$. On each mark interval the proof uses continuity up to the endpoints and a nonpositive second derivative in the interior. It needs no derivative at the knots.
 
+## A counterexample to the unrestricted trimming estimate
+
+At depth one, the valid state $(647/1536,0,1,0)$ lies exactly on the cut. The original tower has volume $1/4$ and every positive trim is empty. At $\delta=1/1000$, the proposed bound without the separation hypothesis gives only $1/25$. For every $C>0$ and every $\delta_0>0$, one can choose $0<\delta\le\min(\delta_0,1/20)$ so that the loss exceeds $C\delta$. The initial state used for the progression-free construction stays away from the cut. Its volume estimate is unaffected.
+
+[Lean proof](lean/TrimCut.lean) · [Supplement](paper/TrimCut.pdf) · [Source](paper/TrimCut.tex)
+
 ## Reproduction
 
 Use [the reproduction guide](REPLICATION.md). The earlier command without options regenerates a separate witness. The read-only replay now checks the deposited witness and all three negative controls against their receipt. The transcript checker requires 23 distinct declarations with their expected dependencies. The five type checks are separate examples.
