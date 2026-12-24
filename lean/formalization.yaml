@@ -2,8 +2,23 @@
 # SPDX-License-Identifier: Apache-2.0
 version: v0.4
 project:
-  name: 'End-to-End Row-Memory Behrend 4c Lower Bound (C_2 = 2.505332611, C_e = 2.085826218) on Verbatim Mathlib rothNumberNat'
-  description: 'Fully end-to-end machine-checked Lean 4.35.0 + Mathlib formalization proving rothNumberNat(N) >= N * 2^(-2.505332611 * sqrt(log_2 N)) and N * exp(-2.085826218 * sqrt(log N)) for all sufficiently large N via a one-row-memory asymmetric signed Behrend tower and pure-kernel n=24,576 certificate (zero sorry, zero native_decide, standard axioms only).'
+  name: 'A row-memory Behrend-type lower bound for rothNumberNat with base-2 constant 2.505332611'
+  description: >-
+    Lean 4.35.0 + Mathlib formalization of an eventual lower bound for the Roth number
+    r_3(N) (Mathlib's rothNumberNat): there is N_0 such that for all N >= N_0,
+    r_3(N) >= N * 2^(-2.505332611 * sqrt(log_2 N)); equivalently, in the normalisation of
+    constant 4c of the Tao-Davis-Ivanisvili optimization-constants catalogue, C_4c <= 2.505332611.
+    The same theorem is stated with an explicit progression-free subset of Finset.Icc 1 N
+    (Mathlib's ThreeAPFree), and in natural-log form r_3(N) >= N * exp(-2.085826218 * sqrt(log N)).
+    The construction adapts Alex Gu's row-state ("previous row") memory construction of
+    progression-free sets in tori (catalogue entry Gu2026), which continues the line of
+    Behrend, Elkin, Green-Wolf, Elsholtz-Hunter-Proske-Sauermann and Elsholtz-Roth, with
+    re-optimised parameters. The proof combines (i) an exact Haar-measure volume recursion for the trimmed
+    tower, (ii) a Green-Wolf style lattice-block transfer from the torus to integer intervals,
+    (iii) chord and concavity lemmas reducing a one-dimensional sub-eigenfunction inequality to
+    finitely many rational checks, and (iv) a kernel-checked (decide, no native_decide) rational
+    certificate on a 24,576-cell grid certifying the rate lambda = 116103669/200000000. The
+    threshold N_0 is existential and not computed. Erdos Problem 142 is not resolved.
   authors:
   - Alexander Stephen Donahue
   responsible_maintainers:
@@ -11,33 +26,98 @@ project:
   license: Apache-2.0
   orcid: 0009-0006-8168-9648
   github: 0thernes
+repository:
+  role: substantive-development
+fidelity:
+  divergences: >-
+    Adapts Gu2026 with re-optimized parameters and an explicit cut-separation condition.
+    The final Roth-number statements are unconditional; the cut-separation condition is
+    discharged in the construction rather than assumed in the compared statements.
 classification:
   arxiv:
   - math.CO
   - math.NT
-  - cs.LO
   msc2020:
   - 11B25
   - 05D10
-  - 68V15
 sources:
-- title: 'End-to-End Row-Memory Behrend Lower Bound C_2 = 2.505332611 (C_e = 2.085826218) on Verbatim Mathlib rothNumberNat'
+- title: 'Three-term progression-free sets keeping the state of the previous row (row-memory construction; catalogue entry Gu2026, C_4c < 2.505333822)'
   authors:
-  - Alexander Stephen Donahue
-  id: https://github.com/0thernes/erdos142-row-memory-behrend-2505332611
-  type: original-proof
-  relationship: other
-  author_endorsement: participated
-  note: Original end-to-end Lean 4.35.0 + Mathlib formalization and preprint (not externally peer reviewed).
+  - Alex Gu
+  id: https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/313f0c257094b1c48ebd01b0a9d8598ae73de5a9/behrend-constant
+  type: web discussion
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: >-
+    The torus sets K_d(x,t,sigma,h) with one row of memory are Gu's. This formalization changes
+    the numerical parameters (grid n = 24,576, rate 116103669/200000000, kappa, cut and marked-sheet
+    data), adds the separation hypothesis needed for the trimming estimate (see ERRATA.md and
+    TrimCut.lean), and proves the continuous-to-integer transfer in Lean. Gu's write-up is a
+    self-archived, unrefereed proof with a Python checker.
+- title: 'A tower of reducible sets and new lower bounds for three-term progression-free sets in F_p^n and in the integers'
+  authors:
+  - Christian Elsholtz
+  - Andreas Roth
+  id: https://arxiv.org/abs/2611.40206
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+  note: Tower-of-reducible-sets constructions in tori; context for the row-memory construction.
+- title: 'Improving Behrend''s construction: sets without arithmetic progressions in integers and over finite fields'
+  authors:
+  - Christian Elsholtz
+  - Zach Hunter
+  - Laura Proske
+  - Lisa Sauermann
+  id: https://arxiv.org/abs/2406.12290
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+- title: 'A note on Elkin''s improvement of Behrend''s construction'
+  authors:
+  - Ben Green
+  - Julia Wolf
+  id: https://doi.org/10.1007/978-0-387-68361-4_9
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+  note: The torus-to-integers transfer (random dilation and lattice blocks) formalized in LatticeBridge.lean follows this argument.
+- title: 'An improved construction of progression-free sets'
+  authors:
+  - Michael Elkin
+  id: https://doi.org/10.1007/s11856-011-0061-1
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
 - title: 'On sets of integers which contain no three terms in arithmetical progression'
   authors:
   - Felix A. Behrend
   id: https://doi.org/10.1073/pnas.32.12.331
-  type: article
+  type: paper
   relationship: background
   author_endorsement: not-contacted
+- title: 'Optimization constants in mathematics, constant 4c (Behrend constant for three-term progression-free sets)'
+  authors:
+  - Terence Tao
+  - Damek Davis
+  - Paata Ivanisvili
+  id: https://github.com/teorth/optimizationproblems/blob/main/constants/4c.md
+  type: web discussion
+  relationship: background
+  author_endorsement: not-contacted
+  note: Catalogue fixing the normalisation r_3(N) >= N 2^{-(C+o(1)) sqrt(log_2 N)} and recording the prior bounds compared in the README.
+related_formalizations:
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-13-000020&version=1
+  relationship: independent
+  note: Independent Lean formalization (555tery) of the weaker bound C_4c <= 2 sqrt(log_2(250/73)) ~ 2.665303 via a two-band building block; no code is shared.
+- id: https://github.com/leanprover-community/mathlib4/blob/v4.35.0/Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean
+  relationship: builds-on
+  note: Mathlib's rothNumberNat, ThreeAPFree and Behrend sphere construction supply the definitions; this project does not reuse Mathlib's Behrend bound itself.
 status:
-  scope: '3 unconditional end-to-end Lean 4.35.0 + Mathlib theorems on verbatim Mathlib rothNumberNat and ThreeAPFree certifying C_2 = 2.505332611 and C_e = 2.085826218 with zero sorry, zero admit, zero native_decide, and standard axioms only.'
+  scope: >-
+    Three compared theorems (PalomarSolution.lean) on Mathlib's rothNumberNat and ThreeAPFree with
+    existential thresholds. The base-2 constant 2.505332611 and natural-log constant 2.085826218
+    are fixed decimals; no optimality, spectral-radius identification or computed threshold is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -60,16 +140,28 @@ status:
     sorry_count: 0
     axioms: *id001
     comparator_config: comparator.json
+  known_gaps: >-
+    The threshold N_0 is not explicit. The rational certificate gives a sub-eigenvalue (a lower
+    growth rate), not the spectral radius. Novelty relative to unpublished work is unknown beyond
+    the comparisons with the catalogue entries listed in the README; at submission time the
+    catalogue records smaller (better) but unformalized, self-archived values for C_4c, including
+    2.505331884734 by the same author.
 automation:
   methods:
-  - method: manual
-    prompting_notes: Alexander Stephen Donahue directed construction design, exact integer verification, and mathematical audit.
   - method: agent
     models:
-    - Gemini (Antigravity)
+    - Gemini (Google Antigravity)
+    - Claude (Anthropic, via Google Antigravity)
     framework: Antigravity
-    tool_setup: Lean 4.35.0 + Mathlib v4.35.0, pure-kernel decide certificates, exact rational Python oracle.
-  notes: AI-assisted research and formalization under human direction. The solution uses standard axioms. The separate challenge template contains three placeholders.
+    tool_setup: AI-assisted parameter search, Lean proof drafting and exact rational verification scripts; Lean 4.35.0 + Mathlib v4.35.0.
+  - method: agent
+    models:
+    - OpenAI GPT (ChatGPT Dot)
+    framework: ChatGPT
+    tool_setup: Packaging audit, template-to-solution comparison, Lean elaboration and exact witness replay.
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed the construction, reviewed the statements against Mathlib's definitions and the catalogue normalisation, and audited the corrections recorded in ERRATA.md.
+  notes: AI tools made substantive contributions to the proofs and scripts; responsibility for the submission rests with the human author.
 review:
   status: self-assessed
-  notes: Not externally peer reviewed. Independently verified with Lean 4.35.0 + Mathlib and exact zero-float Python oracle verify_row_memory_exact.py.
+  notes: Not externally peer reviewed. Local Lean builds, axiom reports and an independent exact-rational Python replay of the grid witness (verify_row_memory_exact.py) are documented in README.md and REPLICATION.md.

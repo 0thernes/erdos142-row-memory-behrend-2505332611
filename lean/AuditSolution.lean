@@ -1,3 +1,5 @@
+module
+
 import PalomarSolution
 
 -- Checked against PalomarChallenge.lean by check_solution.py.

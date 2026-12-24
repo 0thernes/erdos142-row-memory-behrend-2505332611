@@ -22,7 +22,7 @@ def expected():
     if len(set(names)) != 3 or names != config["theorem_names"] or "namespace RowMemoryBehrend.Palomar" not in template:
         raise ValueError("Three distinct template statements must match comparator.json")
     # Typecheck each extracted proposition with only the solution imported.
-    blocks = ["import PalomarSolution", "-- Checked against PalomarChallenge.lean by check_solution.py."]
+    blocks = ["module", "import PalomarSolution", "-- Checked against PalomarChallenge.lean by check_solution.py."]
     for name, (_, typ) in zip(names, entries):
         blocks.append(f"example :\n    {typ} :=\n  @{name}\n\n#print axioms {name}")
     return names, "\n\n".join(blocks) + "\n"

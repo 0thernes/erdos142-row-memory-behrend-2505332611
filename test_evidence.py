@@ -122,6 +122,7 @@ class TestSolution(unittest.TestCase):
         self.assertEqual((LEAN / "AuditSolution.lean").read_text(encoding="utf8"), source)
         self.assertEqual(len(names), 3)
         self.assertNotIn("import PalomarChallenge", source)
+        self.assertTrue(source.startswith("module\n\nimport PalomarSolution\n"))
 
     def test_solution_reports(self):
         from check_solution import expected

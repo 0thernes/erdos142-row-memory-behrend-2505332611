@@ -1,14 +1,19 @@
-import RowMemoryBehrend.RowTowerVol
+module
+
+public import RowMemoryBehrend.RowTowerVol
 
 /-!
 # Why the trimming estimate assumes separation from the cut
 
 At depth one, x = 647/1536 gives b(0)x = 1/2. Both branches disappear
 under every positive trim. Before trimming, the two integration intervals
-in rowOp each have length one and the base volume is 1/3.
+in rowOp have lengths 1/2 and 1/4, and the base volume is 1/3.
 -/
 
 set_option autoImplicit false
+
+@[expose] public section
+
 namespace RowMemoryBehrend
 open MeasureTheory Set
 

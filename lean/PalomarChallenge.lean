@@ -5,11 +5,21 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Palomar Challenge Surface: End-to-End Behrend 4c Record (`C₂ = 2.505332611`, `Cₑ = 2.085826218`)
+# Challenge: a row-memory Behrend-type lower bound for `rothNumberNat`
 
-Uses verbatim Mathlib definitions (`rothNumberNat`, `ThreeAPFree`, `Finset.Icc`, `Real.logb`,
-`Real.exp`, `Real.sqrt`, `Real.log`) with zero custom wrappers on the three primary targets.
-Surpasses the prior Palomar 4c entry (`2.665303`) by `-0.1600`.
+Three statements of one eventual lower bound for the Roth number `r₃(N)`, the largest size of a
+subset of `{0, …, N-1}` with no non-trivial three-term arithmetic progression (Mathlib's
+`rothNumberNat`). Only Mathlib definitions are used (`rothNumberNat`, `ThreeAPFree`,
+`Finset.Icc`, `Real.logb`, `Real.exp`, `Real.sqrt`, `Real.log`); no project definitions appear.
+
+* `behrend_row_memory_rothNumberNat`: for all sufficiently large `N`,
+  `N · 2^(-2.505332611 · √(log₂ N)) ≤ r₃(N)`. In the normalisation
+  `r₃(N) ≥ N · 2^(-(C + o(1)) √(log₂ N))` this gives `C ≤ 2.505332611`.
+* `behrend_row_memory_Icc_ThreeAPFree`: the same bound witnessed by an explicit
+  `ThreeAPFree` subset of `Finset.Icc 1 N`.
+* `behrend_row_memory_natLog`: the natural-log form `N · exp(-2.085826218 · √(log N)) ≤ r₃(N)`.
+
+The threshold `N₀` is existential. The constants are fixed decimal literals coerced to `ℝ`.
 -/
 
 @[expose] public section
