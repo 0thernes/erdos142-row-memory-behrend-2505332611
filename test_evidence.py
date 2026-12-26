@@ -56,6 +56,24 @@ class TestManuscript(unittest.TestCase):
                 self.assertEqual(re.findall(pattern, tex), [(str(num), str(den))])
 
 
+class TestEmitter(unittest.TestCase):
+    def test_exact_data_and_safe_destination(self):
+        from tempfile import TemporaryDirectory
+        from emit_lean_witness_24576 import MODULES, reproduce
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp) / "regenerated"
+            reproduce(target)
+            expected = {"WitnessW.lean", "WitnessS.lean", "WitnessS2.lean", "WitnessS3.lean"}
+            self.assertEqual({p.name for p in target.iterdir()}, expected)
+            for name in expected:
+                self.assertEqual((target / name).read_bytes(), (MODULES / name).read_bytes())
+            marker = target / "WitnessW.lean"
+            marker.write_bytes(b"preserve this data")
+            with self.assertRaises(FileExistsError):
+                reproduce(target)
+            self.assertEqual(marker.read_bytes(), b"preserve this data")
+
+
 class TestWitnessTables(unittest.TestCase):
     tree = """def pair : NTree := .node (.leaf 2) (.leaf 5)
 def root : NTree := .node pair (.node (.leaf 7) (.leaf 9))

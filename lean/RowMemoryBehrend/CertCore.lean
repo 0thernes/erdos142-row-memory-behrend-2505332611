@@ -163,12 +163,25 @@ def checkTableCell (w : NTree) (i : Nat) : Bool :=
   (if i ≥ 18432 then decide (4 * unitC ≤ 5 * u) else true) &&
   (if i ≥ 22860 then decide (u = unitC) else true)
 
-/-- Verify affine slope `W'(s) ≤ b0 + b1*s` and `W(s) ≤ 42/100` on cells `2395 .. 6345` covering `[A_lo, A_hi]`. -/
+/-- Check the left ordinate and the slope of cell `i`, for `2395 ≤ i < 6346`.
+One factor of `nC` converts a difference to a slope. The other clears the grid
+denominator in the affine majorant. The full certificate uses `checkWRow`. -/
 def checkAffineCell (w : NTree) (i : Nat) : Bool :=
   let u := wAt w i
   let v := wAt w (i + 1)
   decide (100 * u ≤ 42 * unitC) &&
-  decide (100 * nC * (v - u) ≤ (130 * nC + 85 * ((i : Int) - 12288)) * unitC)
+  decide (100 * nC * nC * (v - u) ≤ (130 * nC + 85 * ((i : Int) - 12288)) * unitC)
+
+-- At i = 4095 the following trees cross the first 4096-leaf boundary.
+-- A difference of 45,000,000 passes. With one factor of nC missing,
+-- the excessive difference of 47,500,000 would also pass.
+example : checkAffineCell
+    (.node (.node (.node (.leaf 350000000000) (.leaf 350045000000)) (.leaf 0)) (.leaf 0))
+    4095 = true := by decide
+
+example : checkAffineCell
+    (.node (.node (.node (.leaf 350000000000) (.leaf 350047500000)) (.leaf 0)) (.leaf 0))
+    4095 = false := by decide
 
 /-- Verify `W ≤ 26/100` on cells `2374 .. 2746` covering `[Ac_lo, Ac_hi]` for the `χ` bound. -/
 def checkChiCell (w : NTree) (i : Nat) : Bool :=

@@ -4,6 +4,7 @@ This reader accepts only the constructor and reference syntax used in Witness*.l
 It checks data agreement, independently of Lean elaboration and the rational replay.
 """
 import json
+from fractions import Fraction
 from pathlib import Path
 import re
 
@@ -74,24 +75,35 @@ def tables(w):
     return {"W": w[:-1], "S": s, "S2": s2, "S3": s3}
 
 
-def main():
+def load_ordinates():
     data = json.loads((ROOT / "witness_24576_e11.json").read_text(encoding="utf8"))
     n, w, unit = data["n"], data["w"], data["unit"]
     if (n, unit, len(w)) != (24576, 11 * 10**11, 32769):
         raise ValueError("Unexpected grid or witness scale")
     if any(type(x) is not int for x in w) or w[-1] != unit:
         raise ValueError("Expected integer ordinates and a final plateau value of one")
+    return n, w, unit
+
+
+def main():
+    n, w, unit = load_ordinates()
     for suffix, expected in tables(w).items():
         path = ROOT / "lean/RowMemoryBehrend" / f"Witness{suffix}.lean"
         compare_tree(path.read_text(encoding="utf8"), suffix.lower() + "Tree", 15, expected)
         print(f"{path.name}: {len(expected)} matching leaves")
-    margin, index = min(
-        ((130*n + 85*(i-12288))*unit - 100*n*n*(w[i+1]-w[i]), i)
-        for i in range(2395, 6346)
-    )
-    if (margin, index) != (17967231950796800, 4309):
-        raise ValueError(f"Unexpected minimum slope margin {margin} at cell {index}")
-    print(f"3951 slope cells checked, minimum margin {margin} at cell {index}")
+    margins = []
+    relative = []
+    for i in range(2395, 6346):
+        right = (130*n + 85*(i-12288))*unit
+        slack = right - 100*n*n*(w[i+1]-w[i])
+        margins.append((slack, i))
+        relative.append((Fraction(slack, right), i))
+    if min(margins) != (17967231950796800, 4309):
+        raise ValueError(f"Unexpected minimum slope margin {min(margins)}")
+    if min(relative) != (Fraction(4876647893, 751845703125), 4344):
+        raise ValueError(f"Unexpected minimum relative margin {min(relative)}")
+    print(f"3951 slope cells checked, minimum margin {min(margins)[0]} at cell 4309")
+    print(f"Minimum slack divided by right side {min(relative)[0]} at cell 4344")
 
 
 if __name__ == "__main__":

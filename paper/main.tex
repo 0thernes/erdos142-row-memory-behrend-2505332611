@@ -43,7 +43,7 @@
 Independent AI-assisted preprint. The author reports the formalization and
 computational evidence described in Section~\ref{sec:formal}. This manuscript
 has not undergone external peer review.}
-\date{December 15, 2026, revised December 20, 2026}
+\date{December 15, 2026, revised December 26, 2026}
 \subjclass[2020]{Primary 11B25, 05D10; Secondary 11B30, 11H06, 68V20}
 \keywords{Erd\H{o}s Problem \#142, Roth numbers, Behrend construction,
 3-term arithmetic progressions, row-memory torus towers,
@@ -132,7 +132,7 @@ exists a finite subset $A \subseteq \{1,\dots,N\}$ satisfying Mathlib's
 \begin{theorem}[Natural-logarithm and asymptotic-domination forms]\label{thm:natlog}
 There exists $N_0 \in \N$ such that for every integer $N \ge N_0$,
 \[
-  N \cdot \exp\!\left(-2.085826218\sqrt{\log N}\right) \;\le\; \operatorname{rothNumberNat}(N).
+  N \cdot \exp(-2.085826218\sqrt{\log N}) \;\le\; \operatorname{rothNumberNat}(N).
 \]
 Moreover, for every real $C > 2.505332611$, eventually
 $N \cdot 2^{-C\sqrt{\log_2 N}} \le \operatorname{rothNumberNat}(N)$
@@ -181,11 +181,11 @@ $(t > 0,\, x \in [\mathrm{lo}, \mathrm{hi}],\, h = 0)$ (\texttt{validState}), de
   b(t) &= B(1 - 3t), &
   q_{\mathrm{shift}}(\sigma, t) &= -\frac{g \sigma t}{2}, &
   u(x, t) &= \frac{b(t) - g}{2}\,x,\\
-  t'(x, t) &= \max\!\bigl(0, \min(T, b(t)x - \tfrac{1}{2})\bigr), &
+  t'(x, t) &= \max(0, \min(T, b(t)x - \tfrac{1}{2})), &
   h'(x, t, \sigma') &= \mathbf{1}_{t'(x,t) = 0}\,(-\kappa \sigma' x),
 \end{align*}
 \[
-  p(x, t, h) \;=\; \max\!\left(\frac{h}{2},\;\min\!\left(u(x,t) - \frac{1}{4},\;\frac{t'(x,t) - g x}{2}\right)\right).
+  p(x, t, h) \;=\; \max(\frac{h}{2},\;\min(u(x,t) - \frac{1}{4},\;\frac{t'(x,t) - g x}{2})).
 \]
 The core algebraic surplus identity
 $2a(x + \sigma t) - (2 q_{\mathrm{shift}}(\sigma, t) + 2 u(x,t)) = B t(\sigma + 3x)$
@@ -236,8 +236,8 @@ $K_{d+1}$ is jointly measurable and its volume is independent of $\sigma \in \{1
 (\lid{volume\us inRowTower\us indep\us sigma}), and that its Lebesgue volume obeys the exact
 positive linear integral recursion
 \[
-  \operatorname{vol}\!\bigl(K_{d+2}(x,t,\sigma,h)\bigr)
-  \;=\; \mathcal{T}\!\bigl(\operatorname{vol}(K_{d+1}(\cdot,\cdot,1,\cdot))\bigr)(x,t,h)
+  \operatorname{vol}(K_{d+2}(x,t,\sigma,h))
+  \;=\; \mathcal{T}(\operatorname{vol}(K_{d+1}(\cdot,\cdot,1,\cdot)))(x,t,h)
 \]
 (\lid{volume\us inRowTower\us succ}, with $\mathcal T=\texttt{rowOp}$).
 Suppose $0\le f_{\mathrm{norm}}\le1$ on valid states, its sections in $x$
@@ -251,7 +251,7 @@ For a valid state satisfying $|b(t)x-1/2|\ge\delta$, with
 $0<\delta\le1/20$, the trimming estimate
 (\lid{volume\us inRowTower\us sdiff\us closedTrim\us le}) is
 \[
-  \operatorname{vol}\!\bigl(K_{d+1}(x,t,\sigma,h) \setminus \bar{K}_{d+1,\delta}(x,t,\sigma,h)\bigr)
+  \operatorname{vol}(K_{d+1}(x,t,\sigma,h) \setminus \bar{K}_{d+1,\delta}(x,t,\sigma,h))
   \;\le\; 10(d+1)^2\,\delta.
 \]
 The initial state $(0,0,1,0)$ satisfies the separation hypothesis.
@@ -279,11 +279,12 @@ define the four-region sub-eigenfunction $f(x, t, h)$ (\texttt{subEigen}, normal
 $f_{\mathrm{norm}} = \frac{1}{2}f$):
 \begin{itemize}
   \item \emph{Region~1 ($t = 0$, $x \in [L, R]$):}
-  $f(x, 0, h) = f_h(x) := W(x) - \mathbf{1}_{x \le r}\bigl(h S(x) + (\gamma_0 + \gamma_1 x)h^2
-  + \varepsilon_m \kappa |x h|\bigr) - c_\chi \chi(x, h)$, where
+  $f(x, 0, h) = f_h(x) := W(x) - \mathbf{1}_{x \le r}(h S(x) + (\gamma_0 + \gamma_1 x)h^2
+  + \varepsilon_m \kappa |x h|) - c_\chi \chi(x, h)$, where
   $S(s) = (W(gs - \frac{1}{3}) + \kappa s(p_1 + p_2 s))/(2\lambda)$ is the exact first-order
-  memory sensitivity, $\gamma_0 + \gamma_1 x$ derives from the affine slope envelope
-  $W'(s) \le b_0 + b_1 s$ ($b_0 = \frac{13}{10}, b_1 = \frac{17}{20}$) on $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$,
+  memory sensitivity, $\gamma_0 + \gamma_1 x$ derives from the slope bound
+  $W(v)-W(u)\le(13/10+17v/20)(v-u)$ for
+  $A_{\mathrm{lo}}\le u\le v\le A_{\mathrm{hi}}$,
   and $\chi(x,h)$ captures the one-sided lower-endpoint kink excess with $c_\chi = \frac{9}{40}$.
   \item \emph{Region~2 ($0 < t \le T$, $b(t)x \le \frac{1}{2}$):}
   $f(x, t, 0) = R^*_{b(t)} W(x) / \lambda$, where
@@ -326,8 +327,8 @@ Two continuum interpolation modules lift finitely many grid checks to all real s
   (\lid{ord\us Rstar\us ge\us lam\us W}).
   \item \textbf{Mark sheet (\lid{MarkConcavity.lean}):} On marked steps
   ($b(t)x > \frac{1}{2}$), $\mathcal{T} f(x,t,h) = \widehat{G}(t'(x,t))$ where
-  $\widehat{G}(t) = \frac{3}{4}\!\left(\frac{2}{3} + \frac{\mathrm{area} - \frac{1}{2} - T}{b(t)}
-  + \frac{1}{\lambda}\int_{-1/3}^{1/(2b(t))} R^*_{b(t)} W(s)\dd s\right)$.
+  $\widehat{G}(t) = \frac{3}{4}(\frac{2}{3} + \frac{\mathrm{area} - \frac{1}{2} - T}{b(t)}
+  + \frac{1}{\lambda}\int_{-1/3}^{1/(2b(t))} R^*_{b(t)} W(s)\dd s)$.
   Multiplying by $b(t)$ splits $b(t)\widehat{G}(t)$ into an affine term plus
   $\frac{3}{4\lambda}(\Psi(b) + \Psi_\Delta(b))$. Computing both second derivatives in closed
   form via the Fundamental Theorem of Calculus and Leibniz differentiation yields
@@ -372,8 +373,12 @@ slope against $13/10+17x_i/20$ requires
 \]
 One factor of $n$ converts a difference into a slope. The other clears
 the denominator of $x_i$. Omitting either factor gives a different
-inequality. The smallest right side minus left side in the deposited
-witness is $17{,}967{,}231{,}950{,}796{,}800$, attained at $i=4309$.
+inequality. Summing the cell bounds over the portions of cells in $[u,v]$
+gives the stated slope bound since the affine majorant is increasing.
+This argument requires no derivative at a knot. The minimum integer
+slack (right side minus left side) is $17{,}967{,}231{,}950{,}796{,}800$
+at $i=4309$. Dividing the slack of each cell by its right side instead
+gives a minimum of $4876647893/751845703125$ at $i=4344$.
 \end{remark}
 
 Finally, in \lid{Main.lean}, setting $\lambda^* = 58{,}051{,}834{,}499/10^{11} < \lambda$,
@@ -507,8 +512,8 @@ Proc.\ 64th IEEE FOCS (2023), 933--973. \url{https://arxiv.org/abs/2302.05537}.
 
 \bibitem{Source}
 A.~S.~Donahue, \emph{RowMemoryBehrend}, Lean sources, witness
-and verification scripts. Revision
-\href{https://github.com/0thernes/erdos142-row-memory-behrend-2505332611/tree/2d1193989da14524dd4b65ba0dc438fb183b3a47}{\texttt{2d1193989da1}}.
+and verification scripts. Baseline for this revision
+\href{https://github.com/0thernes/erdos142-row-memory-behrend-2505332611/tree/d7067e1871ac020600b8cae8db7c28831e2778c5}{\texttt{d7067e1871ac}}.
 \end{thebibliography}
 
 \end{document}

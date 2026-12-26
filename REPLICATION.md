@@ -16,7 +16,9 @@ The [trimming supplement](paper/TrimCut.pdf) can also be checked on its own. Fro
 From the repository root, verify the distribution first.
 
 ```bash
+python3 -B -O scripts/check_manifest.py
 sha256sum --strict --check CHECKSUMS.sha256
+python3 -B emit_lean_witness_24576.py
 python3 -B -m unittest test_evidence
 (
   set -euo pipefail
@@ -101,3 +103,11 @@ The explicit `--controls` mode rewrites the receipt. Running without options reg
 mkdir -p build
 tectonic --outdir build paper/main.tex
 ```
+
+## Regenerating the four Lean data modules
+
+The default invocation of [the generator](emit_lean_witness_24576.py) compares the four files byte for byte, including the serial imports. Use the optional flag --output-dir followed by a new directory name to write a separate copy. The generator rejects an existing destination. It emits only the four literal data modules. Proofs and the certificate checker are maintained as source files.
+
+After adding or removing a tracked path, stage the change before running
+`python3 -B scripts/check_manifest.py --write`. Review the resulting diff.
+The read-only mode compares every tracked file except the checksum list with the sorted list of digests.
