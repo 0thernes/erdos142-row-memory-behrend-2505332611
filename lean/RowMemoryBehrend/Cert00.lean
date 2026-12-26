@@ -3,6 +3,7 @@ module
 public import RowMemoryBehrend.CertCore
 public import RowMemoryBehrend.WitnessW
 public import RowMemoryBehrend.WitnessS
+import RowMemoryBehrend.MarkChecks
 
 /-! # Pure-Kernel Ordinary-Node Certificate Shard 00: `[0, 1415)` -/
 

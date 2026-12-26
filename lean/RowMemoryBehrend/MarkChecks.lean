@@ -5,6 +5,7 @@ public import RowMemoryBehrend.WitnessW
 public import RowMemoryBehrend.WitnessS
 public import RowMemoryBehrend.WitnessS2
 public import RowMemoryBehrend.WitnessS3
+import RowMemoryBehrend.WitnessChecks
 
 /-!
 # Pure-Kernel Mark-Piece, S-Proxy Endpoint, Breakpoint & 21-Knot Certificates

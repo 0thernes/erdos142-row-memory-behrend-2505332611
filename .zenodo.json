@@ -1,0 +1,23 @@
+{
+  "title": "A row-memory Behrend-type lower bound for rothNumberNat with base-2 constant 2.505332611 (Lean 4.35.0 + Mathlib)",
+  "upload_type": "software",
+  "description": "End-to-end Lean 4.35.0 + Mathlib formalization proving r_3(N) >= N * 2^(-2.505332611 * sqrt(log_2 N)) and N * exp(-2.085826218 * sqrt(log N)) on verbatim Mathlib rothNumberNat and ThreeAPFree, adapting Alex Gu (Gu2026) row-memory torus towers with sequential pure-kernel decide certificates (zero sorry, zero native_decide, standard axioms only). Prepared with AI assistance under human direction; not peer reviewed.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Erdos Problem 142",
+    "Behrend constant",
+    "Tao 4c",
+    "3-AP-free sets",
+    "Lean 4",
+    "Mathlib",
+    "Palomar Registry"
+  ],
+  "access_right": "open"
+}

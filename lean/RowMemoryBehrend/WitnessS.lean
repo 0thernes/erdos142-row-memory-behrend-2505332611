@@ -1,6 +1,7 @@
 module
 
 public import RowMemoryBehrend.CertCore
+import RowMemoryBehrend.WitnessW
 
 /-! # First Prefix Sums `sums[0..32767]` (`RowMemoryBehrend.WitnessS`) -/
 
